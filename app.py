@@ -15,8 +15,8 @@ st.markdown(
     <style>
     .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"], .main, .block-container { background: #ffffff !important; color: #17202a !important; }
     section[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] { display: none !important; }
-    .main .block-container { max-width: 1480px; padding: 1.5rem 2.5rem 2rem; }
-    .control-panel { background: #f7f8fa; border: 1px solid #e5e8ec; border-radius: 1rem; padding: 1rem 1.1rem 0.35rem; margin: 0.6rem 0 1.5rem; }
+    .main .block-container { max-width: 1480px; padding: 0.65rem 1.5rem 0.8rem; }
+    .control-panel { background: #f7f8fa; border: 1px solid #e5e8ec; border-radius: 0.8rem; padding: 0.55rem 0.8rem 0.15rem; margin: 0.3rem 0 0.8rem; }
     .control-panel label, .control-panel p, .control-panel div { color: #17202a !important; }
     h1, h2, h3, p, label, [data-testid="stMarkdownContainer"] { color: #17202a !important; }
     div[data-testid="stRadio"] label, div[data-testid="stSelectbox"] label, div[data-testid="stTextInput"] label, div[data-testid="stSlider"] label { color: #56616d !important; font-size: 0.78rem !important; }
@@ -29,29 +29,29 @@ st.markdown(
     }
     .sidebar-copy { color: #56616d; font-size: 0.8rem; line-height: 1.4; margin: 0 0 1rem; }
     .control-heading { color: #17202a; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; margin: 0.2rem 0 0.25rem; text-transform: uppercase; }
-    .hero { padding: 0.2rem 0 1.2rem; }
-    .hero-eyebrow { margin-bottom: 0.8rem; }
-    .hero h1 { font-size: clamp(2rem, 3.5vw, 3.2rem); letter-spacing: -0.05em; line-height: 1; margin: 0; max-width: 850px; }
-    .hero p { color: #56616d; font-size: 0.95rem; margin: 0.75rem 0 0; }
-    .book-header { align-items: end; display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 1rem; }
-    .book-title { font-size: clamp(1.45rem, 2.4vw, 2rem); font-weight: 700; letter-spacing: -0.035em; margin: 0; }
-    .book-id { border: 1px solid #d9dee5; border-radius: 999px; color: #56616d; font-size: 0.76rem; padding: 0.35rem 0.7rem; white-space: nowrap; }
+    .hero { padding: 0 0 0.55rem; }
+    .hero-eyebrow { margin-bottom: 0.3rem; }
+    .hero h1 { font-size: clamp(1.7rem, 3vw, 2.6rem); letter-spacing: -0.05em; line-height: 1; margin: 0; max-width: 850px; }
+    .hero p { color: #56616d; font-size: 0.82rem; margin: 0.3rem 0 0; }
+    .book-header { align-items: end; display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.45rem; }
+    .book-title { font-size: clamp(1.15rem, 1.8vw, 1.55rem); font-weight: 700; letter-spacing: -0.035em; margin: 0; }
+    .book-id { border: 1px solid #d9dee5; border-radius: 999px; color: #56616d; font-size: 0.68rem; padding: 0.25rem 0.55rem; white-space: nowrap; }
     div[data-testid="stImage"] { background: #f7f8fa; border: 1px solid #e5e8ec; border-radius: 1.2rem; padding: 0.65rem; }
-    div[data-testid="stImage"] img { border-radius: 0.8rem; display: block; max-height: 45vh; object-fit: contain; }
-    .cloud-label { align-items: center; display: flex; justify-content: space-between; margin: 0.25rem 0 0.7rem; }
+    div[data-testid="stImage"] img { border-radius: 0.8rem; display: block; max-height: 37vh; object-fit: contain; }
+    .cloud-label { align-items: center; display: flex; justify-content: space-between; margin: 0.1rem 0 0.35rem; }
     .cloud-label span:last-child { color: #56616d; font-size: 0.78rem; }
-    .insight-heading { color: #17202a; font-size: 1.15rem; font-weight: 750; letter-spacing: -0.02em; margin: 0.15rem 0 0.9rem; }
+    .insight-heading { color: #17202a; font-size: 1rem; font-weight: 750; letter-spacing: -0.02em; margin: 0.1rem 0 0.45rem; }
     .insight-kicker { color: #64707c; font-size: 0.7rem; font-weight: 750; letter-spacing: 0.12em; margin: 0 0 0.35rem; text-transform: uppercase; }
     .insight-note { color: #64707c !important; font-size: 0.78rem; line-height: 1.45; }
-    .rank-row { align-items: center; border-bottom: 1px solid #edf0f3; display: flex; justify-content: space-between; padding: 0.45rem 0; }
+    .rank-row { align-items: center; border-bottom: 1px solid #edf0f3; display: flex; justify-content: space-between; padding: 0.27rem 0; }
     .rank-word { color: #17202a; font-size: 0.84rem; }
     .rank-count { color: #64707c; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
     .word-chip { background: #f7f8fa; border: 1px solid #e5e8ec; border-radius: 999px; display: inline-block; font-size: 0.84rem; margin: 0 0.35rem 0.45rem 0; padding: 0.45rem 0.7rem; }
-    div[data-testid="stMetric"] { background: #f7f8fa; border: 1px solid #e5e8ec; border-radius: 0.8rem; padding: 0.7rem 0.85rem; }
+    div[data-testid="stMetric"] { background: #f7f8fa; border: 1px solid #e5e8ec; border-radius: 0.65rem; padding: 0.35rem 0.55rem; }
     div[data-testid="stMetricLabel"] { font-size: 0.72rem; }
     div[data-testid="stMetricLabel"] p, div[data-testid="stMetricValue"] div { color: #17202a !important; }
     div[data-testid="stMetricValue"] { font-size: 1.25rem; }
-    div[data-testid="stDownloadButton"] button { border-radius: 999px; font-weight: 700; min-height: 2.8rem; }
+    div[data-testid="stDownloadButton"] button { border-radius: 999px; font-weight: 700; min-height: 2.2rem; }
     @media (max-width: 900px) { .main .block-container { padding-left: 1rem; padding-right: 1rem; } }
     </style>
     """,
@@ -235,10 +235,10 @@ with insight_column:
             unsafe_allow_html=True,
         )
 
-    st.markdown('<div class="insight-kicker" style="margin-top:1.1rem;">Frequency profile</div>', unsafe_allow_html=True)
+    st.markdown('<div class="insight-kicker" style="margin-top:0.65rem;">Frequency profile</div>', unsafe_allow_html=True)
     chart_words = [word for word, _ in stats["top_counts"]][::-1]
     chart_counts = [count for _, count in stats["top_counts"]][::-1]
-    figure, axis = plt.subplots(figsize=(6, 4.1))
+    figure, axis = plt.subplots(figsize=(6, 2.8))
     figure.patch.set_facecolor("#ffffff")
     axis.set_facecolor("#ffffff")
     axis.barh(chart_words, chart_counts, color="#3657c8", height=0.62)
