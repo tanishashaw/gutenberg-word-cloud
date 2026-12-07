@@ -206,25 +206,25 @@ with dashboard_column:
         f'<div class="book-header"><p class="book-title">{title}</p><span class="book-id">Gutenberg {book_id}</span></div>',
         unsafe_allow_html=True,
     )
-    visual_column, insight_column = st.columns([1.7, 1], gap="large")
+    st.markdown(
+        f'<div class="cloud-label"><span class="cloud-eyebrow">Word portrait</span><span>{max_words} words · {colormap}</span></div>',
+        unsafe_allow_html=True,
+    )
+    st.image(png, use_container_width=True)
+    st.markdown('<p class="insight-note">The larger a word appears, the more often it occurs in the selected book after exclusions.</p>', unsafe_allow_html=True)
 
-    with visual_column:
-        st.markdown(
-            f'<div class="cloud-label"><span class="cloud-eyebrow">Word portrait</span><span>{max_words} words · {colormap}</span></div>',
-            unsafe_allow_html=True,
-        )
-        st.image(png, use_container_width=True)
-        st.markdown('<p class="insight-note">The larger a word appears, the more often it occurs in the selected book after exclusions.</p>', unsafe_allow_html=True)
+    snapshot_column, chart_column = st.columns([1.1, 1], gap="large")
 
-    with insight_column:
+    with snapshot_column:
         st.markdown('<div class="insight-kicker">Book snapshot</div>', unsafe_allow_html=True)
         st.markdown('<div class="insight-heading">What stands out</div>', unsafe_allow_html=True)
-        metric_a, metric_b = st.columns(2)
+        metric_a, metric_b, metric_c = st.columns(3)
         with metric_a:
             st.metric("Total words", f"{stats['total_words']:,}")
         with metric_b:
             st.metric("Unique words", f"{stats['unique_words']:,}")
-        st.metric("Words shown", f"{max_words:,}")
+        with metric_c:
+            st.metric("Words shown", f"{max_words:,}")
         st.download_button(
             "Download word cloud PNG",
             png,
@@ -240,10 +240,12 @@ with dashboard_column:
                 unsafe_allow_html=True,
             )
 
-        st.markdown('<div class="insight-kicker" style="margin-top:0.65rem;">Frequency profile</div>', unsafe_allow_html=True)
+    with chart_column:
+        st.markdown('<div class="insight-kicker">Frequency profile</div>', unsafe_allow_html=True)
+        st.markdown('<div class="insight-heading">Most frequent words</div>', unsafe_allow_html=True)
         chart_words = [word for word, _ in stats["top_counts"]][::-1]
         chart_counts = [count for _, count in stats["top_counts"]][::-1]
-        figure, axis = plt.subplots(figsize=(6, 2.8))
+        figure, axis = plt.subplots(figsize=(6, 3.5))
         figure.patch.set_facecolor("#fffdf6")
         axis.set_facecolor("#fffdf6")
         axis.barh(chart_words, chart_counts, color="#244f83", height=0.62)
