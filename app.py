@@ -23,21 +23,24 @@ st.markdown(
         letter-spacing: 0.12em;
         text-transform: uppercase;
     }
-    .sidebar-copy { color: var(--text-color); opacity: 0.68; font-size: 0.86rem; line-height: 1.45; margin: 0 0 1.5rem; }
-    .control-heading { color: var(--text-color); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; margin: 1.4rem 0 0.35rem; text-transform: uppercase; }
+    .sidebar-copy { color: var(--text-color); opacity: 0.62; font-size: 0.8rem; line-height: 1.4; margin: 0 0 1rem; }
+    .control-heading { color: var(--text-color); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; margin: 1rem 0 0.25rem; text-transform: uppercase; }
     .main .block-container { max-width: 1440px; padding-bottom: 1rem; padding-top: 2rem; }
     .hero { padding: 0.2rem 0 1.2rem; }
     .hero-eyebrow { margin-bottom: 0.8rem; }
-    .hero h1 { font-size: clamp(2.2rem, 4vw, 3.8rem); letter-spacing: -0.06em; line-height: 0.98; margin: 0; max-width: 850px; }
+    .hero h1 { font-size: clamp(2rem, 3.5vw, 3.2rem); letter-spacing: -0.05em; line-height: 1; margin: 0; max-width: 850px; }
     .hero p { color: var(--text-color); font-size: 0.95rem; margin: 0.75rem 0 0; opacity: 0.68; }
     .book-header { align-items: end; display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 1rem; }
     .book-title { font-size: clamp(1.45rem, 2.4vw, 2rem); font-weight: 700; letter-spacing: -0.035em; margin: 0; }
     .book-id { border: 1px solid rgba(128, 128, 128, 0.28); border-radius: 999px; color: var(--text-color); font-size: 0.76rem; padding: 0.35rem 0.7rem; white-space: nowrap; }
     div[data-testid="stImage"] { background: var(--secondary-background-color); border: 1px solid rgba(128, 128, 128, 0.2); border-radius: 1.2rem; padding: 0.65rem; }
-    div[data-testid="stImage"] img { border-radius: 0.8rem; display: block; max-height: 52vh; object-fit: contain; }
+    div[data-testid="stImage"] img { border-radius: 0.8rem; display: block; max-height: 45vh; object-fit: contain; }
     .cloud-label { align-items: center; display: flex; justify-content: space-between; margin: 0.25rem 0 0.7rem; }
     .cloud-label span:last-child { color: var(--text-color); font-size: 0.78rem; opacity: 0.55; }
     .word-chip { background: var(--secondary-background-color); border: 1px solid rgba(128, 128, 128, 0.2); border-radius: 999px; display: inline-block; font-size: 0.84rem; margin: 0 0.35rem 0.45rem 0; padding: 0.45rem 0.7rem; }
+    div[data-testid="stMetric"] { background: var(--secondary-background-color); border: 1px solid rgba(128, 128, 128, 0.18); border-radius: 0.8rem; padding: 0.7rem 0.85rem; }
+    div[data-testid="stMetricLabel"] { font-size: 0.72rem; }
+    div[data-testid="stMetricValue"] { font-size: 1.25rem; }
     div[data-testid="stDownloadButton"] button { border-radius: 999px; font-weight: 700; min-height: 2.8rem; }
     </style>
     """,
@@ -133,7 +136,7 @@ def build_cloud(book_id, extra, max_words, colormap, background):
 st.sidebar.markdown('<div class="sidebar-eyebrow">Gutenberg studio</div>', unsafe_allow_html=True)
 st.sidebar.header("Word cloud settings")
 st.sidebar.markdown(
-    '<p class="sidebar-copy">Choose a classic, tune the atmosphere, and make the language visible.</p>',
+    '<p class="sidebar-copy">Select a book, tune the style, and explore its language.</p>',
     unsafe_allow_html=True,
 )
 st.sidebar.markdown('<div class="control-heading">Library</div>', unsafe_allow_html=True)
@@ -177,7 +180,7 @@ extra_raw = st.sidebar.text_input("Words to exclude (comma-separated)", "said, m
 extra = [word.strip() for word in extra_raw.split(",") if word.strip()]
 
 st.markdown(
-    '<div class="hero"><div class="hero-eyebrow">A visual reading tool</div><h1>Project Gutenberg<br>Word Clouds</h1><p>Turn a classic into a portrait of its language.</p></div>',
+    '<div class="hero"><div class="hero-eyebrow">A visual reading tool</div><h1>Project Gutenberg Word Clouds</h1><p>Turn a classic into a portrait of its language.</p></div>',
     unsafe_allow_html=True,
 )
 
