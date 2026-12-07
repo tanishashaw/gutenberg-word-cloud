@@ -17,10 +17,11 @@ st.markdown(
     .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"], .main { background: #ffffff !important; color: var(--ink) !important; }
     .main .block-container { background: #ffffff; border-radius: 1.25rem; box-sizing: border-box; min-height: calc(100vh - 0.6rem); }
     section[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] { display: none !important; }
-    .main .block-container { max-width: 1540px; padding: 0.55rem 1.15rem 0.65rem; }
-    .control-panel { background: var(--cream-2); border: 1px solid var(--line); border-radius: 1rem; padding: 0.45rem 0.7rem 0.15rem; margin: 0.15rem 0 0.35rem; }
+    .main .block-container { max-width: 1540px; padding: 0.65rem 1.25rem 0.75rem; }
+    .control-panel { background: transparent; border-left: 2px solid var(--navy); border-radius: 0; padding: 0.15rem 0.8rem 0.1rem; margin: 0.15rem 0 0.35rem; }
     .control-panel label, .control-panel p, .control-panel div { color: var(--ink) !important; }
     h1, h2, h3, p, label, [data-testid="stMarkdownContainer"] { color: var(--ink) !important; }
+    body, .stApp { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     div[data-testid="stRadio"] label, div[data-testid="stSelectbox"] label, div[data-testid="stTextInput"] label, div[data-testid="stSlider"] label { color: var(--muted) !important; font-size: 0.76rem !important; }
     .sidebar-eyebrow, .hero-eyebrow, .cloud-eyebrow {
         color: var(--navy-2);
@@ -31,29 +32,31 @@ st.markdown(
     }
     .sidebar-copy { color: var(--muted); font-size: 0.8rem; line-height: 1.4; margin: 0 0 1rem; }
     .control-heading { color: var(--navy-2); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; margin: 0.12rem 0 0.18rem; text-transform: uppercase; }
-    .hero { border-bottom: 1px solid var(--line); padding: 0.1rem 0 0.45rem; }
+    .hero { border-bottom: 1px solid var(--line); padding: 0.1rem 0 0.65rem; }
     .hero-eyebrow { margin-bottom: 0.15rem; }
-    .hero h1 { color: var(--navy) !important; font-size: clamp(2rem, 3.6vw, 3.6rem); font-weight: 850; letter-spacing: -0.075em; line-height: 0.92; margin: 0; max-width: 1000px; }
+    .hero h1 { color: var(--navy) !important; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.1rem, 3.8vw, 3.8rem); font-weight: 700; letter-spacing: -0.055em; line-height: 0.95; margin: 0; max-width: 1000px; }
     .hero p { color: var(--muted); font-size: 0.78rem; margin: 0.25rem 0 0; }
-    .book-header { align-items: end; display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.25rem; }
-    .book-title { color: var(--navy) !important; font-size: clamp(1.15rem, 1.8vw, 1.55rem); font-weight: 800; letter-spacing: -0.045em; margin: 0; }
-    .book-id { background: #ffffff; border: 1px solid var(--navy); border-radius: 999px; color: var(--navy) !important; font-size: 0.68rem; padding: 0.28rem 0.65rem; white-space: nowrap; }
-    div[data-testid="stImage"] { background: var(--cream-2); border: 1px solid var(--line); border-radius: 1.15rem; padding: 0.6rem; }
+    .book-header { align-items: end; border-bottom: 2px solid var(--navy); display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.35rem; padding: 0.2rem 0 0.35rem; }
+    .book-title { color: var(--navy) !important; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.15rem, 1.8vw, 1.55rem); font-weight: 700; letter-spacing: -0.035em; margin: 0; }
+    .book-id { background: transparent; border: 0; border-bottom: 1px solid var(--navy); border-radius: 0; color: var(--navy) !important; font-size: 0.68rem; padding: 0 0 0.15rem; white-space: nowrap; }
+    div[data-testid="stImage"] { background: var(--cream-2); border: 1px solid var(--line); border-radius: 0.45rem; padding: 0.35rem; }
     div[data-testid="stImage"] img { border-radius: 0.8rem; display: block; height: min(30vh, 360px); max-height: 360px; object-fit: contain; }
-    .cloud-label { align-items: center; display: flex; justify-content: space-between; margin: 0.05rem 0 0.2rem; }
+    .cloud-label { align-items: center; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; margin: 0.05rem 0 0.2rem; padding-bottom: 0.2rem; }
     .cloud-label span:last-child { color: var(--muted); font-size: 0.78rem; }
-    .insight-heading { color: var(--navy) !important; font-size: 0.92rem; font-weight: 800; letter-spacing: -0.02em; margin: 0.05rem 0 0.25rem; }
+    .insight-heading { color: var(--navy) !important; font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; margin: 0.05rem 0 0.25rem; }
     .insight-kicker { color: var(--navy-2); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; margin: 0 0 0.2rem; text-transform: uppercase; }
     .insight-note { color: var(--muted) !important; font-size: 0.7rem; line-height: 1.25; margin: 0.2rem 0; }
-    .rank-row { align-items: center; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; padding: 0.16rem 0; }
+    .rank-row { align-items: center; border-bottom: 1px solid var(--line); display: grid; gap: 0.55rem; grid-template-columns: 1fr auto; padding: 0.22rem 0; position: relative; }
+    .rank-row::after { background: var(--navy-2); bottom: -1px; content: ""; height: 2px; left: 0; opacity: 0.3; position: absolute; width: var(--rank-width); }
     .rank-word { color: var(--ink); font-size: 0.84rem; }
+    .rank-number { color: var(--muted); display: inline-block; font-size: 0.64rem; margin-right: 0.55rem; min-width: 1.2rem; }
     .rank-count { color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
     .word-chip { background: var(--cream-2); border: 1px solid var(--line); border-radius: 999px; display: inline-block; font-size: 0.84rem; margin: 0 0.35rem 0.45rem 0; padding: 0.45rem 0.7rem; }
-    div[data-testid="stMetric"] { background: var(--cream-2); border: 1px solid var(--line); border-radius: 0.65rem; padding: 0.2rem 0.4rem; }
+    div[data-testid="stMetric"] { background: transparent; border: 0; border-top: 2px solid var(--navy); border-radius: 0; padding: 0.2rem 0.1rem 0.35rem; }
     div[data-testid="stMetricLabel"] { font-size: 0.62rem; }
     div[data-testid="stMetricLabel"] p, div[data-testid="stMetricValue"] div { color: #17202a !important; }
     div[data-testid="stMetricValue"] { font-size: 1rem; }
-    div[data-testid="stDownloadButton"] button { background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 999px; color: #ffffff !important; font-weight: 700; min-height: 1.9rem; }
+    div[data-testid="stDownloadButton"] button { background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 0.25rem; color: #ffffff !important; font-weight: 700; min-height: 1.9rem; }
     div[data-baseweb="select"] > div, div[data-baseweb="input"] > div { background: #ffffff !important; border-color: var(--line) !important; }
     div[data-testid="stTextInput"] input { color: var(--ink) !important; }
     div[data-testid="stRadio"] label > div:first-child { border-color: var(--navy) !important; }
@@ -236,9 +239,11 @@ with dashboard_column:
         )
 
         st.markdown('<div class="insight-kicker">Top words</div>', unsafe_allow_html=True)
-        for word, count in stats["top_counts"][:8]:
+        max_count = max((count for _, count in stats["top_counts"]), default=1)
+        for rank, (word, count) in enumerate(stats["top_counts"][:8], start=1):
+            rank_width = round((count / max_count) * 100, 1)
             st.markdown(
-                f'<div class="rank-row"><span class="rank-word">{word}</span><span class="rank-count">{count:,} occurrences</span></div>',
+                f'<div class="rank-row" style="--rank-width:{rank_width}%"><span class="rank-word"><span class="rank-number">{rank:02d}</span>{word}</span><span class="rank-count">{count:,} occurrences</span></div>',
                 unsafe_allow_html=True,
             )
 
