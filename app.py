@@ -149,11 +149,12 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.markdown('<div class="control-panel">', unsafe_allow_html=True)
-control_library, control_shape, control_appearance, control_refine = st.columns([1.35, 0.9, 1.05, 1.2])
-with control_library:
+left_column, dashboard_column = st.columns([0.72, 2.28], gap="large")
+
+with left_column:
+    st.markdown('<div class="control-panel">', unsafe_allow_html=True)
     st.markdown('<div class="control-heading">Library</div>', unsafe_allow_html=True)
-    book_source = st.radio("Book source", ["Featured books", "Search Gutenberg"], horizontal=True)
+    book_source = st.radio("Book source", ["Featured books", "Search Gutenberg"])
     if book_source == "Featured books":
         title = st.selectbox("Choose a book", list(BOOKS.keys()))
         book_id = BOOKS[title]
@@ -175,80 +176,78 @@ with control_library:
             st.caption("Enter a title or ID to see matching books.")
             title = "Pride and Prejudice - Jane Austen"
             book_id = 1342
-with control_shape:
     st.markdown('<div class="control-heading">Shape</div>', unsafe_allow_html=True)
     max_words = st.slider("Maximum words", 50, 400, 200, step=25)
-with control_appearance:
     st.markdown('<div class="control-heading">Appearance</div>', unsafe_allow_html=True)
     colormap = st.selectbox("Colour scheme", ["viridis", "plasma", "inferno", "magma", "cividis", "Dark2", "tab10", "copper"])
     background = st.selectbox("Background", ["white", "black", "lightyellow", "lightgrey"])
-with control_refine:
     st.markdown('<div class="control-heading">Refine</div>', unsafe_allow_html=True)
     extra_raw = st.text_input("Words to exclude (comma-separated)", "said, mr, mrs")
-extra = [word.strip() for word in extra_raw.split(",") if word.strip()]
-st.markdown('</div>', unsafe_allow_html=True)
+    extra = [word.strip() for word in extra_raw.split(",") if word.strip()]
+    st.markdown('</div>', unsafe_allow_html=True)
 
-try:
-    with st.spinner("Fetching book and building word cloud..."):
-        png, frequencies, stats = build_cloud(
-            book_id, tuple(extra), max_words, colormap, background
-        )
-except ValueError:
-    st.error("Project Gutenberg could not be reached. Please try again in a few minutes.")
-    st.stop()
+with dashboard_column:
+    try:
+        with st.spinner("Fetching book and building word cloud..."):
+            png, frequencies, stats = build_cloud(
+                book_id, tuple(extra), max_words, colormap, background
+            )
+    except ValueError:
+        st.error("Project Gutenberg could not be reached. Please try again in a few minutes.")
+        st.stop()
 
-st.markdown(
-    f'<div class="book-header"><p class="book-title">{title}</p><span class="book-id">Gutenberg {book_id}</span></div>',
-    unsafe_allow_html=True,
-)
-visual_column, insight_column = st.columns([1.7, 1], gap="large")
-
-with visual_column:
     st.markdown(
-        f'<div class="cloud-label"><span class="cloud-eyebrow">Word portrait</span><span>{max_words} words · {colormap}</span></div>',
+        f'<div class="book-header"><p class="book-title">{title}</p><span class="book-id">Gutenberg {book_id}</span></div>',
         unsafe_allow_html=True,
     )
-    st.image(png, use_container_width=True)
-    st.markdown('<p class="insight-note">The larger a word appears, the more often it occurs in the selected book after exclusions.</p>', unsafe_allow_html=True)
+    visual_column, insight_column = st.columns([1.7, 1], gap="large")
 
-with insight_column:
-    st.markdown('<div class="insight-kicker">Book snapshot</div>', unsafe_allow_html=True)
-    st.markdown('<div class="insight-heading">What stands out</div>', unsafe_allow_html=True)
-    metric_a, metric_b = st.columns(2)
-    with metric_a:
-        st.metric("Total words", f"{stats['total_words']:,}")
-    with metric_b:
-        st.metric("Unique words", f"{stats['unique_words']:,}")
-    st.metric("Words shown", f"{max_words:,}")
-    st.download_button(
-        "Download word cloud PNG",
-        png,
-        file_name=f"cloud_{book_id}.png",
-        mime="image/png",
-        use_container_width=True,
-    )
-
-    st.markdown('<div class="insight-kicker">Top words</div>', unsafe_allow_html=True)
-    for word, count in stats["top_counts"][:8]:
+    with visual_column:
         st.markdown(
-            f'<div class="rank-row"><span class="rank-word">{word}</span><span class="rank-count">{count:,} occurrences</span></div>',
+            f'<div class="cloud-label"><span class="cloud-eyebrow">Word portrait</span><span>{max_words} words · {colormap}</span></div>',
             unsafe_allow_html=True,
         )
+        st.image(png, use_container_width=True)
+        st.markdown('<p class="insight-note">The larger a word appears, the more often it occurs in the selected book after exclusions.</p>', unsafe_allow_html=True)
 
-    st.markdown('<div class="insight-kicker" style="margin-top:0.65rem;">Frequency profile</div>', unsafe_allow_html=True)
-    chart_words = [word for word, _ in stats["top_counts"]][::-1]
-    chart_counts = [count for _, count in stats["top_counts"]][::-1]
-    figure, axis = plt.subplots(figsize=(6, 2.8))
-    figure.patch.set_facecolor("#ffffff")
-    axis.set_facecolor("#ffffff")
-    axis.barh(chart_words, chart_counts, color="#3657c8", height=0.62)
-    axis.tick_params(axis="both", colors="#64707c", labelsize=8)
-    axis.set_xlabel("Occurrences", color="#64707c", fontsize=8)
-    axis.grid(axis="x", color="#edf0f3", linewidth=0.8)
-    axis.set_axisbelow(True)
-    axis.spines["top"].set_visible(False)
-    axis.spines["right"].set_visible(False)
-    axis.spines["left"].set_color("#d9dee5")
-    axis.spines["bottom"].set_color("#d9dee5")
-    figure.tight_layout()
-    st.pyplot(figure, use_container_width=True)
+    with insight_column:
+        st.markdown('<div class="insight-kicker">Book snapshot</div>', unsafe_allow_html=True)
+        st.markdown('<div class="insight-heading">What stands out</div>', unsafe_allow_html=True)
+        metric_a, metric_b = st.columns(2)
+        with metric_a:
+            st.metric("Total words", f"{stats['total_words']:,}")
+        with metric_b:
+            st.metric("Unique words", f"{stats['unique_words']:,}")
+        st.metric("Words shown", f"{max_words:,}")
+        st.download_button(
+            "Download word cloud PNG",
+            png,
+            file_name=f"cloud_{book_id}.png",
+            mime="image/png",
+            use_container_width=True,
+        )
+
+        st.markdown('<div class="insight-kicker">Top words</div>', unsafe_allow_html=True)
+        for word, count in stats["top_counts"][:8]:
+            st.markdown(
+                f'<div class="rank-row"><span class="rank-word">{word}</span><span class="rank-count">{count:,} occurrences</span></div>',
+                unsafe_allow_html=True,
+            )
+
+        st.markdown('<div class="insight-kicker" style="margin-top:0.65rem;">Frequency profile</div>', unsafe_allow_html=True)
+        chart_words = [word for word, _ in stats["top_counts"]][::-1]
+        chart_counts = [count for _, count in stats["top_counts"]][::-1]
+        figure, axis = plt.subplots(figsize=(6, 2.8))
+        figure.patch.set_facecolor("#ffffff")
+        axis.set_facecolor("#ffffff")
+        axis.barh(chart_words, chart_counts, color="#3657c8", height=0.62)
+        axis.tick_params(axis="both", colors="#64707c", labelsize=8)
+        axis.set_xlabel("Occurrences", color="#64707c", fontsize=8)
+        axis.grid(axis="x", color="#edf0f3", linewidth=0.8)
+        axis.set_axisbelow(True)
+        axis.spines["top"].set_visible(False)
+        axis.spines["right"].set_visible(False)
+        axis.spines["left"].set_color("#d9dee5")
+        axis.spines["bottom"].set_color("#d9dee5")
+        figure.tight_layout()
+        st.pyplot(figure, use_container_width=True)
