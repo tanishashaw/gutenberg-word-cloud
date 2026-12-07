@@ -13,9 +13,9 @@ st.set_page_config(page_title="Gutenberg Word Clouds", layout="wide")
 st.markdown(
     """
     <style>
-    :root { --navy: #0b2342; --navy-2: #12345d; --cream: #f5f3ea; --cream-2: #fffdf6; --line: #d8d8cf; --ink: #102b4c; --muted: #6b7682; --accent: #244f83; }
-    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"], .main { background: var(--navy) !important; color: var(--ink) !important; }
-    .main .block-container { background: var(--cream); border-radius: 2rem; box-sizing: border-box; min-height: calc(100vh - 1.2rem); }
+    :root { --navy: #0b2342; --navy-2: #174a7e; --cream: #ffffff; --cream-2: #f7f9fc; --line: #d9e2ec; --ink: #0b2342; --muted: #5e7085; --accent: #244f83; }
+    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"], .main { background: #ffffff !important; color: var(--ink) !important; }
+    .main .block-container { background: #ffffff; border-radius: 1.25rem; box-sizing: border-box; min-height: calc(100vh - 1.2rem); }
     section[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] { display: none !important; }
     .main .block-container { max-width: 1540px; padding: 1.1rem 1.45rem 1.25rem; }
     .control-panel { background: var(--cream-2); border: 1px solid var(--line); border-radius: 1.15rem; padding: 0.8rem 0.95rem 0.35rem; margin: 0.35rem 0 0.8rem; }
@@ -37,7 +37,7 @@ st.markdown(
     .hero p { color: var(--muted); font-size: 0.86rem; margin: 0.5rem 0 0; }
     .book-header { align-items: end; display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.45rem; }
     .book-title { color: var(--navy) !important; font-size: clamp(1.15rem, 1.8vw, 1.55rem); font-weight: 800; letter-spacing: -0.045em; margin: 0; }
-    .book-id { background: var(--navy); border: 1px solid var(--navy); border-radius: 999px; color: #fff !important; font-size: 0.68rem; padding: 0.28rem 0.65rem; white-space: nowrap; }
+    .book-id { background: #ffffff; border: 1px solid var(--navy); border-radius: 999px; color: var(--navy) !important; font-size: 0.68rem; padding: 0.28rem 0.65rem; white-space: nowrap; }
     div[data-testid="stImage"] { background: var(--cream-2); border: 1px solid var(--line); border-radius: 1.15rem; padding: 0.6rem; }
     div[data-testid="stImage"] img { border-radius: 0.8rem; display: block; max-height: 37vh; object-fit: contain; }
     .cloud-label { align-items: center; display: flex; justify-content: space-between; margin: 0.1rem 0 0.35rem; }
@@ -54,7 +54,7 @@ st.markdown(
     div[data-testid="stMetricLabel"] p, div[data-testid="stMetricValue"] div { color: #17202a !important; }
     div[data-testid="stMetricValue"] { font-size: 1.25rem; }
     div[data-testid="stDownloadButton"] button { background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 999px; color: #ffffff !important; font-weight: 700; min-height: 2.2rem; }
-    div[data-baseweb="select"] > div, div[data-baseweb="input"] > div { background: var(--cream-2) !important; border-color: var(--line) !important; }
+    div[data-baseweb="select"] > div, div[data-baseweb="input"] > div { background: #ffffff !important; border-color: var(--line) !important; }
     div[data-testid="stTextInput"] input { color: var(--ink) !important; }
     div[data-testid="stRadio"] label > div:first-child { border-color: var(--navy) !important; }
     div[data-testid="stSlider"] div[role="slider"] { background: var(--navy) !important; border-color: var(--navy) !important; }
