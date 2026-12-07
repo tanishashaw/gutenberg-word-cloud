@@ -15,10 +15,10 @@ st.markdown(
     <style>
     :root { --navy: #0b2342; --navy-2: #174a7e; --cream: #ffffff; --cream-2: #f7f9fc; --line: #d9e2ec; --ink: #0b2342; --muted: #5e7085; --accent: #244f83; }
     .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"], .main { background: #ffffff !important; color: var(--ink) !important; }
-    .main .block-container { background: #ffffff; border-radius: 1.25rem; box-sizing: border-box; min-height: calc(100vh - 1.2rem); }
+    .main .block-container { background: #ffffff; border-radius: 1.25rem; box-sizing: border-box; min-height: calc(100vh - 0.6rem); }
     section[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] { display: none !important; }
-    .main .block-container { max-width: 1540px; padding: 1.1rem 1.45rem 1.25rem; }
-    .control-panel { background: var(--cream-2); border: 1px solid var(--line); border-radius: 1.15rem; padding: 0.8rem 0.95rem 0.35rem; margin: 0.35rem 0 0.8rem; }
+    .main .block-container { max-width: 1540px; padding: 0.55rem 1.15rem 0.65rem; }
+    .control-panel { background: var(--cream-2); border: 1px solid var(--line); border-radius: 1rem; padding: 0.45rem 0.7rem 0.15rem; margin: 0.15rem 0 0.35rem; }
     .control-panel label, .control-panel p, .control-panel div { color: var(--ink) !important; }
     h1, h2, h3, p, label, [data-testid="stMarkdownContainer"] { color: var(--ink) !important; }
     div[data-testid="stRadio"] label, div[data-testid="stSelectbox"] label, div[data-testid="stTextInput"] label, div[data-testid="stSlider"] label { color: var(--muted) !important; font-size: 0.76rem !important; }
@@ -30,35 +30,37 @@ st.markdown(
         text-transform: uppercase;
     }
     .sidebar-copy { color: var(--muted); font-size: 0.8rem; line-height: 1.4; margin: 0 0 1rem; }
-    .control-heading { color: var(--navy-2); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em; margin: 0.2rem 0 0.3rem; text-transform: uppercase; }
-    .hero { border-bottom: 1px solid var(--line); padding: 0.25rem 0 0.75rem; }
-    .hero-eyebrow { margin-bottom: 0.3rem; }
-    .hero h1 { color: var(--navy) !important; font-size: clamp(2.4rem, 5vw, 4.7rem); font-weight: 850; letter-spacing: -0.075em; line-height: 0.92; margin: 0; max-width: 1000px; }
-    .hero p { color: var(--muted); font-size: 0.86rem; margin: 0.5rem 0 0; }
-    .book-header { align-items: end; display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.45rem; }
+    .control-heading { color: var(--navy-2); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; margin: 0.12rem 0 0.18rem; text-transform: uppercase; }
+    .hero { border-bottom: 1px solid var(--line); padding: 0.1rem 0 0.45rem; }
+    .hero-eyebrow { margin-bottom: 0.15rem; }
+    .hero h1 { color: var(--navy) !important; font-size: clamp(2rem, 3.6vw, 3.6rem); font-weight: 850; letter-spacing: -0.075em; line-height: 0.92; margin: 0; max-width: 1000px; }
+    .hero p { color: var(--muted); font-size: 0.78rem; margin: 0.25rem 0 0; }
+    .book-header { align-items: end; display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.25rem; }
     .book-title { color: var(--navy) !important; font-size: clamp(1.15rem, 1.8vw, 1.55rem); font-weight: 800; letter-spacing: -0.045em; margin: 0; }
     .book-id { background: #ffffff; border: 1px solid var(--navy); border-radius: 999px; color: var(--navy) !important; font-size: 0.68rem; padding: 0.28rem 0.65rem; white-space: nowrap; }
     div[data-testid="stImage"] { background: var(--cream-2); border: 1px solid var(--line); border-radius: 1.15rem; padding: 0.6rem; }
-    div[data-testid="stImage"] img { border-radius: 0.8rem; display: block; max-height: 37vh; object-fit: contain; }
-    .cloud-label { align-items: center; display: flex; justify-content: space-between; margin: 0.1rem 0 0.35rem; }
+    div[data-testid="stImage"] img { border-radius: 0.8rem; display: block; height: min(30vh, 360px); max-height: 360px; object-fit: contain; }
+    .cloud-label { align-items: center; display: flex; justify-content: space-between; margin: 0.05rem 0 0.2rem; }
     .cloud-label span:last-child { color: var(--muted); font-size: 0.78rem; }
-    .insight-heading { color: var(--navy) !important; font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; margin: 0.1rem 0 0.45rem; }
-    .insight-kicker { color: var(--navy-2); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em; margin: 0 0 0.35rem; text-transform: uppercase; }
-    .insight-note { color: var(--muted) !important; font-size: 0.78rem; line-height: 1.45; }
-    .rank-row { align-items: center; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; padding: 0.27rem 0; }
+    .insight-heading { color: var(--navy) !important; font-size: 0.92rem; font-weight: 800; letter-spacing: -0.02em; margin: 0.05rem 0 0.25rem; }
+    .insight-kicker { color: var(--navy-2); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; margin: 0 0 0.2rem; text-transform: uppercase; }
+    .insight-note { color: var(--muted) !important; font-size: 0.7rem; line-height: 1.25; margin: 0.2rem 0; }
+    .rank-row { align-items: center; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; padding: 0.16rem 0; }
     .rank-word { color: var(--ink); font-size: 0.84rem; }
     .rank-count { color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
     .word-chip { background: var(--cream-2); border: 1px solid var(--line); border-radius: 999px; display: inline-block; font-size: 0.84rem; margin: 0 0.35rem 0.45rem 0; padding: 0.45rem 0.7rem; }
-    div[data-testid="stMetric"] { background: var(--cream-2); border: 1px solid var(--line); border-radius: 0.75rem; padding: 0.35rem 0.55rem; }
-    div[data-testid="stMetricLabel"] { font-size: 0.72rem; }
+    div[data-testid="stMetric"] { background: var(--cream-2); border: 1px solid var(--line); border-radius: 0.65rem; padding: 0.2rem 0.4rem; }
+    div[data-testid="stMetricLabel"] { font-size: 0.62rem; }
     div[data-testid="stMetricLabel"] p, div[data-testid="stMetricValue"] div { color: #17202a !important; }
-    div[data-testid="stMetricValue"] { font-size: 1.25rem; }
-    div[data-testid="stDownloadButton"] button { background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 999px; color: #ffffff !important; font-weight: 700; min-height: 2.2rem; }
+    div[data-testid="stMetricValue"] { font-size: 1rem; }
+    div[data-testid="stDownloadButton"] button { background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 999px; color: #ffffff !important; font-weight: 700; min-height: 1.9rem; }
     div[data-baseweb="select"] > div, div[data-baseweb="input"] > div { background: #ffffff !important; border-color: var(--line) !important; }
     div[data-testid="stTextInput"] input { color: var(--ink) !important; }
     div[data-testid="stRadio"] label > div:first-child { border-color: var(--navy) !important; }
     div[data-testid="stSlider"] div[role="slider"] { background: var(--navy) !important; border-color: var(--navy) !important; }
-    @media (max-width: 900px) { .main .block-container { padding-left: 1rem; padding-right: 1rem; } }
+    div[data-testid="stRadio"] { margin-bottom: -0.35rem; }
+    div[data-testid="stSelectbox"], div[data-testid="stTextInput"], div[data-testid="stSlider"] { margin-bottom: -0.28rem; }
+    @media (max-width: 900px) { .main .block-container { padding-left: 0.7rem; padding-right: 0.7rem; } div[data-testid="stImage"] img { height: 28vh; } }
     </style>
     """,
     unsafe_allow_html=True,
@@ -245,7 +247,7 @@ with dashboard_column:
         st.markdown('<div class="insight-heading">Most frequent words</div>', unsafe_allow_html=True)
         chart_words = [word for word, _ in stats["top_counts"]][::-1]
         chart_counts = [count for _, count in stats["top_counts"]][::-1]
-        figure, axis = plt.subplots(figsize=(6, 3.5))
+        figure, axis = plt.subplots(figsize=(6, 2.4))
         figure.patch.set_facecolor("#fffdf6")
         axis.set_facecolor("#fffdf6")
         axis.barh(chart_words, chart_counts, color="#244f83", height=0.62)
