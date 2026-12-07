@@ -25,15 +25,16 @@ st.markdown(
     }
     .sidebar-copy { color: var(--text-color); opacity: 0.68; font-size: 0.86rem; line-height: 1.45; margin: 0 0 1.5rem; }
     .control-heading { color: var(--text-color); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; margin: 1.4rem 0 0.35rem; text-transform: uppercase; }
-    .hero { padding: 1.2rem 0 2.2rem; }
+    .main .block-container { max-width: 1440px; padding-bottom: 1rem; padding-top: 2rem; }
+    .hero { padding: 0.2rem 0 1.2rem; }
     .hero-eyebrow { margin-bottom: 0.8rem; }
-    .hero h1 { font-size: clamp(2.6rem, 5vw, 4.8rem); letter-spacing: -0.06em; line-height: 0.98; margin: 0; max-width: 850px; }
-    .hero p { color: var(--text-color); font-size: 1.05rem; margin: 1.1rem 0 0; opacity: 0.68; }
+    .hero h1 { font-size: clamp(2.2rem, 4vw, 3.8rem); letter-spacing: -0.06em; line-height: 0.98; margin: 0; max-width: 850px; }
+    .hero p { color: var(--text-color); font-size: 0.95rem; margin: 0.75rem 0 0; opacity: 0.68; }
     .book-header { align-items: end; display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 1rem; }
     .book-title { font-size: clamp(1.45rem, 2.4vw, 2rem); font-weight: 700; letter-spacing: -0.035em; margin: 0; }
     .book-id { border: 1px solid rgba(128, 128, 128, 0.28); border-radius: 999px; color: var(--text-color); font-size: 0.76rem; padding: 0.35rem 0.7rem; white-space: nowrap; }
     div[data-testid="stImage"] { background: var(--secondary-background-color); border: 1px solid rgba(128, 128, 128, 0.2); border-radius: 1.2rem; padding: 0.65rem; }
-    div[data-testid="stImage"] img { border-radius: 0.8rem; display: block; }
+    div[data-testid="stImage"] img { border-radius: 0.8rem; display: block; max-height: 52vh; object-fit: contain; }
     .cloud-label { align-items: center; display: flex; justify-content: space-between; margin: 0.25rem 0 0.7rem; }
     .cloud-label span:last-child { color: var(--text-color); font-size: 0.78rem; opacity: 0.55; }
     .word-chip { background: var(--secondary-background-color); border: 1px solid rgba(128, 128, 128, 0.2); border-radius: 999px; display: inline-block; font-size: 0.84rem; margin: 0 0.35rem 0.45rem 0; padding: 0.45rem 0.7rem; }
@@ -73,6 +74,21 @@ def fetch_gutenberg(book_id):
             response.encoding = "utf-8"
             return response.text
     raise ValueError(f"Could not download book {book_id}")
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def search_gutenberg(query):
+    query = query.strip()
+    params = {"ids": query} if query.isdigit() else {"search": query}
+    response = requests.get("https://gutendex.com/books/", params=params, timeout=20)
+    response.raise_for_status()
+    books = []
+    for book in response.json().get("results", [])[:20]:
+        authors = ", ".join(author["name"] for author in book.get("authors", []))
+        title = book.get("title", "Untitled")
+        label = f"{title} — {authors or 'Unknown author'} (ID {book['id']})"
+        books.append({"id": int(book["id"]), "title": title, "authors": authors, "label": label})
+    return books
 
 
 def strip_boilerplate(text):
@@ -121,7 +137,31 @@ st.sidebar.markdown(
     unsafe_allow_html=True,
 )
 st.sidebar.markdown('<div class="control-heading">Library</div>', unsafe_allow_html=True)
-title = st.sidebar.selectbox("Choose a book", list(BOOKS.keys()))
+book_source = st.sidebar.radio("Book source", ["Featured books", "Search Gutenberg"], horizontal=True)
+if book_source == "Featured books":
+    title = st.sidebar.selectbox("Choose a book", list(BOOKS.keys()))
+    book_id = BOOKS[title]
+else:
+    search_query = st.sidebar.text_input(
+        "Search by title or Gutenberg ID",
+        placeholder="e.g. Frankenstein or 84",
+    )
+    search_results = []
+    if search_query.strip():
+        try:
+            with st.sidebar.spinner("Searching Gutenberg..."):
+                search_results = search_gutenberg(search_query)
+        except (requests.RequestException, ValueError):
+            st.sidebar.error("Gutenberg search is unavailable right now.")
+    if search_results:
+        selected_label = st.sidebar.selectbox("Search results", [book["label"] for book in search_results])
+        selected_book = next(book for book in search_results if book["label"] == selected_label)
+        title = f"{selected_book['title']} - {selected_book['authors'] or 'Unknown author'}"
+        book_id = selected_book["id"]
+    else:
+        st.sidebar.caption("Enter a title or ID to see matching books.")
+        title = "Pride and Prejudice - Jane Austen"
+        book_id = 1342
 st.sidebar.markdown('<div class="control-heading">Shape</div>', unsafe_allow_html=True)
 max_words = st.sidebar.slider("Maximum words", 50, 400, 200, step=25)
 st.sidebar.markdown('<div class="control-heading">Appearance</div>', unsafe_allow_html=True)
@@ -141,7 +181,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-book_id = BOOKS[title]
 try:
     with st.spinner("Fetching book and building word cloud..."):
         png, frequencies, stats = build_cloud(
