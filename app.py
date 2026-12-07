@@ -13,9 +13,12 @@ st.set_page_config(page_title="Gutenberg Word Clouds", layout="wide")
 st.markdown(
     """
     <style>
-    .stApp { background: var(--background-color); }
-    section[data-testid="stSidebar"] { border-right: 1px solid rgba(128, 128, 128, 0.18); }
-    section[data-testid="stSidebar"] h2 { margin-bottom: 0.25rem; }
+    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"], .main, .block-container { background: #ffffff !important; color: #17202a !important; }
+    section[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] { display: none !important; }
+    .main .block-container { max-width: 1480px; padding: 1.5rem 2.5rem 2rem; }
+    .control-panel { background: #f7f8fa; border: 1px solid #e5e8ec; border-radius: 1rem; padding: 1rem 1.1rem 0.35rem; margin: 0.6rem 0 1.5rem; }
+    .control-panel label, .control-panel p, .control-panel div { color: #17202a !important; }
+    div[data-testid="stRadio"] label, div[data-testid="stSelectbox"] label, div[data-testid="stTextInput"] label, div[data-testid="stSlider"] label { color: #56616d !important; font-size: 0.78rem !important; }
     .sidebar-eyebrow, .hero-eyebrow, .cloud-eyebrow {
         color: var(--primary-color);
         font-size: 0.72rem;
@@ -23,25 +26,25 @@ st.markdown(
         letter-spacing: 0.12em;
         text-transform: uppercase;
     }
-    .sidebar-copy { color: var(--text-color); opacity: 0.62; font-size: 0.8rem; line-height: 1.4; margin: 0 0 1rem; }
-    .control-heading { color: var(--text-color); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; margin: 1rem 0 0.25rem; text-transform: uppercase; }
-    .main .block-container { max-width: 1440px; padding-bottom: 1rem; padding-top: 2rem; }
+    .sidebar-copy { color: #56616d; font-size: 0.8rem; line-height: 1.4; margin: 0 0 1rem; }
+    .control-heading { color: #17202a; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; margin: 0.2rem 0 0.25rem; text-transform: uppercase; }
     .hero { padding: 0.2rem 0 1.2rem; }
     .hero-eyebrow { margin-bottom: 0.8rem; }
     .hero h1 { font-size: clamp(2rem, 3.5vw, 3.2rem); letter-spacing: -0.05em; line-height: 1; margin: 0; max-width: 850px; }
-    .hero p { color: var(--text-color); font-size: 0.95rem; margin: 0.75rem 0 0; opacity: 0.68; }
+    .hero p { color: #56616d; font-size: 0.95rem; margin: 0.75rem 0 0; }
     .book-header { align-items: end; display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 1rem; }
     .book-title { font-size: clamp(1.45rem, 2.4vw, 2rem); font-weight: 700; letter-spacing: -0.035em; margin: 0; }
-    .book-id { border: 1px solid rgba(128, 128, 128, 0.28); border-radius: 999px; color: var(--text-color); font-size: 0.76rem; padding: 0.35rem 0.7rem; white-space: nowrap; }
-    div[data-testid="stImage"] { background: var(--secondary-background-color); border: 1px solid rgba(128, 128, 128, 0.2); border-radius: 1.2rem; padding: 0.65rem; }
+    .book-id { border: 1px solid #d9dee5; border-radius: 999px; color: #56616d; font-size: 0.76rem; padding: 0.35rem 0.7rem; white-space: nowrap; }
+    div[data-testid="stImage"] { background: #f7f8fa; border: 1px solid #e5e8ec; border-radius: 1.2rem; padding: 0.65rem; }
     div[data-testid="stImage"] img { border-radius: 0.8rem; display: block; max-height: 45vh; object-fit: contain; }
     .cloud-label { align-items: center; display: flex; justify-content: space-between; margin: 0.25rem 0 0.7rem; }
-    .cloud-label span:last-child { color: var(--text-color); font-size: 0.78rem; opacity: 0.55; }
-    .word-chip { background: var(--secondary-background-color); border: 1px solid rgba(128, 128, 128, 0.2); border-radius: 999px; display: inline-block; font-size: 0.84rem; margin: 0 0.35rem 0.45rem 0; padding: 0.45rem 0.7rem; }
-    div[data-testid="stMetric"] { background: var(--secondary-background-color); border: 1px solid rgba(128, 128, 128, 0.18); border-radius: 0.8rem; padding: 0.7rem 0.85rem; }
+    .cloud-label span:last-child { color: #56616d; font-size: 0.78rem; }
+    .word-chip { background: #f7f8fa; border: 1px solid #e5e8ec; border-radius: 999px; display: inline-block; font-size: 0.84rem; margin: 0 0.35rem 0.45rem 0; padding: 0.45rem 0.7rem; }
+    div[data-testid="stMetric"] { background: #f7f8fa; border: 1px solid #e5e8ec; border-radius: 0.8rem; padding: 0.7rem 0.85rem; }
     div[data-testid="stMetricLabel"] { font-size: 0.72rem; }
     div[data-testid="stMetricValue"] { font-size: 1.25rem; }
     div[data-testid="stDownloadButton"] button { border-radius: 999px; font-weight: 700; min-height: 2.8rem; }
+    @media (max-width: 900px) { .main .block-container { padding-left: 1rem; padding-right: 1rem; } }
     </style>
     """,
     unsafe_allow_html=True,
@@ -133,56 +136,49 @@ def build_cloud(book_id, extra, max_words, colormap, background):
     return buffer.getvalue(), word_cloud.words_, stats
 
 
-st.sidebar.markdown('<div class="sidebar-eyebrow">Gutenberg studio</div>', unsafe_allow_html=True)
-st.sidebar.header("Word cloud settings")
-st.sidebar.markdown(
-    '<p class="sidebar-copy">Select a book, tune the style, and explore its language.</p>',
-    unsafe_allow_html=True,
-)
-st.sidebar.markdown('<div class="control-heading">Library</div>', unsafe_allow_html=True)
-book_source = st.sidebar.radio("Book source", ["Featured books", "Search Gutenberg"], horizontal=True)
-if book_source == "Featured books":
-    title = st.sidebar.selectbox("Choose a book", list(BOOKS.keys()))
-    book_id = BOOKS[title]
-else:
-    search_query = st.sidebar.text_input(
-        "Search by title or Gutenberg ID",
-        placeholder="e.g. Frankenstein or 84",
-    )
-    search_results = []
-    if search_query.strip():
-        try:
-            with st.sidebar.spinner("Searching Gutenberg..."):
-                search_results = search_gutenberg(search_query)
-        except (requests.RequestException, ValueError):
-            st.sidebar.error("Gutenberg search is unavailable right now.")
-    if search_results:
-        selected_label = st.sidebar.selectbox("Search results", [book["label"] for book in search_results])
-        selected_book = next(book for book in search_results if book["label"] == selected_label)
-        title = f"{selected_book['title']} - {selected_book['authors'] or 'Unknown author'}"
-        book_id = selected_book["id"]
-    else:
-        st.sidebar.caption("Enter a title or ID to see matching books.")
-        title = "Pride and Prejudice - Jane Austen"
-        book_id = 1342
-st.sidebar.markdown('<div class="control-heading">Shape</div>', unsafe_allow_html=True)
-max_words = st.sidebar.slider("Maximum words", 50, 400, 200, step=25)
-st.sidebar.markdown('<div class="control-heading">Appearance</div>', unsafe_allow_html=True)
-colormap = st.sidebar.selectbox(
-    "Colour scheme",
-    ["viridis", "plasma", "inferno", "magma", "cividis", "Dark2", "tab10", "copper"],
-)
-background = st.sidebar.selectbox(
-    "Background", ["white", "black", "lightyellow", "lightgrey"]
-)
-st.sidebar.markdown('<div class="control-heading">Refine</div>', unsafe_allow_html=True)
-extra_raw = st.sidebar.text_input("Words to exclude (comma-separated)", "said, mr, mrs")
-extra = [word.strip() for word in extra_raw.split(",") if word.strip()]
-
 st.markdown(
     '<div class="hero"><div class="hero-eyebrow">A visual reading tool</div><h1>Project Gutenberg Word Clouds</h1><p>Turn a classic into a portrait of its language.</p></div>',
     unsafe_allow_html=True,
 )
+
+st.markdown('<div class="control-panel">', unsafe_allow_html=True)
+control_library, control_shape, control_appearance, control_refine = st.columns([1.35, 0.9, 1.05, 1.2])
+with control_library:
+    st.markdown('<div class="control-heading">Library</div>', unsafe_allow_html=True)
+    book_source = st.radio("Book source", ["Featured books", "Search Gutenberg"], horizontal=True)
+    if book_source == "Featured books":
+        title = st.selectbox("Choose a book", list(BOOKS.keys()))
+        book_id = BOOKS[title]
+    else:
+        search_query = st.text_input("Search by title or Gutenberg ID", placeholder="e.g. Frankenstein or 84")
+        search_results = []
+        if search_query.strip():
+            try:
+                with st.spinner("Searching Gutenberg..."):
+                    search_results = search_gutenberg(search_query)
+            except (requests.RequestException, ValueError):
+                st.error("Gutenberg search is unavailable right now.")
+        if search_results:
+            selected_label = st.selectbox("Search results", [book["label"] for book in search_results])
+            selected_book = next(book for book in search_results if book["label"] == selected_label)
+            title = f"{selected_book['title']} - {selected_book['authors'] or 'Unknown author'}"
+            book_id = selected_book["id"]
+        else:
+            st.caption("Enter a title or ID to see matching books.")
+            title = "Pride and Prejudice - Jane Austen"
+            book_id = 1342
+with control_shape:
+    st.markdown('<div class="control-heading">Shape</div>', unsafe_allow_html=True)
+    max_words = st.slider("Maximum words", 50, 400, 200, step=25)
+with control_appearance:
+    st.markdown('<div class="control-heading">Appearance</div>', unsafe_allow_html=True)
+    colormap = st.selectbox("Colour scheme", ["viridis", "plasma", "inferno", "magma", "cividis", "Dark2", "tab10", "copper"])
+    background = st.selectbox("Background", ["white", "black", "lightyellow", "lightgrey"])
+with control_refine:
+    st.markdown('<div class="control-heading">Refine</div>', unsafe_allow_html=True)
+    extra_raw = st.text_input("Words to exclude (comma-separated)", "said, mr, mrs")
+extra = [word.strip() for word in extra_raw.split(",") if word.strip()]
+st.markdown('</div>', unsafe_allow_html=True)
 
 try:
     with st.spinner("Fetching book and building word cloud..."):
