@@ -36,16 +36,16 @@ st.markdown(
     }
     .sidebar-copy { color: var(--muted); font-size: 0.8rem; line-height: 1.4; margin: 0 0 1rem; }
     .control-heading { color: var(--navy-2); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; margin: 0.12rem 0 0.18rem; text-transform: uppercase; }
-    .hero { border-bottom: 1px solid var(--line); padding: 0.15rem 0 0.7rem; margin: 0 0 0.7rem; }
+    .hero { padding: 0.15rem 0 0.7rem; margin: 0 0 0.7rem; }
     .hero-eyebrow { margin-bottom: 0.2rem; }
     .hero h1 { color: var(--navy) !important; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: clamp(2rem, 3.25vw, 3.25rem); font-weight: 800; letter-spacing: -0.06em; line-height: 0.98; margin: 0; max-width: 1100px; }
     .hero p { color: var(--muted); font-size: 0.82rem; margin: 0.35rem 0 0; }
-    .book-header { align-items: end; border-bottom: 2px solid var(--navy); display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.35rem; padding: 0.2rem 0 0.35rem; }
-    .book-title { color: var(--navy) !important; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.15rem, 1.8vw, 1.55rem); font-weight: 700; letter-spacing: -0.035em; margin: 0; }
-    .book-id { background: transparent; border: 0; border-bottom: 1px solid var(--navy); border-radius: 0; color: var(--navy) !important; font-size: 0.68rem; padding: 0 0 0.15rem; white-space: nowrap; }
+    .book-header { align-items: end; display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.35rem; padding: 0.2rem 0 0.35rem; }
+    .book-title { color: var(--navy) !important; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: clamp(1.15rem, 1.8vw, 1.55rem); font-weight: 700; letter-spacing: -0.035em; margin: 0; }
+    .book-id { background: transparent; border: 0; border-radius: 0; color: var(--navy) !important; font-size: 0.68rem; padding: 0 0 0.15rem; white-space: nowrap; }
     div[data-testid="stImage"] { background: transparent !important; border: 0 !important; border-radius: 0; box-shadow: none; margin: 0.3rem 0 0; padding: 0 !important; }
     div[data-testid="stImage"] img { border-radius: 0.35rem; display: block; height: auto !important; max-height: none !important; object-fit: contain; width: 100% !important; }
-    .insight-heading { color: var(--navy) !important; font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; margin: 0.05rem 0 0.25rem; }
+    .insight-heading { color: var(--navy) !important; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; margin: 0.05rem 0 0.25rem; }
     .insight-kicker { color: var(--navy-2); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; margin: 0 0 0.2rem; text-transform: uppercase; }
     .insight-note { color: var(--muted) !important; font-size: 0.7rem; line-height: 1.25; margin: 0.2rem 0; }
     .rank-row { align-items: center; border-bottom: 1px solid var(--line); display: grid; gap: 0.55rem; grid-template-columns: 1fr auto; padding: 0.22rem 0; position: relative; }
@@ -58,11 +58,16 @@ st.markdown(
     div[data-testid="stMetricLabel"] { font-size: 0.62rem; }
     div[data-testid="stMetricLabel"] p, div[data-testid="stMetricValue"] div { color: #17202a !important; }
     div[data-testid="stMetricValue"] { font-size: 1.05rem; }
-    div[data-testid="stDownloadButton"] button { background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 0.55rem; color: #ffffff !important; font-weight: 700; min-height: 2.2rem; }
+    div[data-testid="stDownloadButton"] button,
+    div[data-testid="stDownloadButton"] button p,
+    div[data-testid="stDownloadButton"] button span,
+    div[data-testid="stDownloadButton"] button div { background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 0.55rem; color: #ffffff !important; font-weight: 700; min-height: 2.2rem; }
     div[data-testid="stSelectbox"] [data-baseweb="select"] > div, div[data-testid="stTextInput"] [data-baseweb="input"], div[data-testid="stTextInput"] input { background: #ffffff !important; border-color: var(--line) !important; color: var(--ink) !important; }
     div[data-testid="stSelectbox"] [data-baseweb="select"] span, div[data-testid="stTextInput"] input::placeholder { color: var(--ink) !important; }
     div[data-testid="stTextInput"] input { color: var(--ink) !important; }
     div[data-testid="stRadio"] label > div:first-child { border-color: var(--navy) !important; }
+    div[data-testid="stRadio"] [role="radiogroup"] { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 0.9rem !important; white-space: nowrap; }
+    div[data-testid="stRadio"] [role="radiogroup"] > label { flex: 0 0 auto !important; width: auto !important; }
     div[data-testid="stSlider"] div[role="slider"] { background: var(--navy) !important; border-color: var(--navy) !important; }
     div[data-testid="stRadio"] { margin-bottom: -0.15rem; }
     div[data-testid="stSelectbox"], div[data-testid="stTextInput"], div[data-testid="stSlider"] { margin-bottom: -0.1rem; }
@@ -227,7 +232,7 @@ control_column, cloud_column, insights_column = st.columns([0.72, 1.55, 0.9], ga
 
 with control_column:
     st.markdown('<div class="control-heading">Library</div>', unsafe_allow_html=True)
-    book_source = st.radio("Book source", ["Featured books", "Search Gutenberg"])
+    book_source = st.radio("Book source", ["Featured books", "Search Gutenberg"], horizontal=True)
     if book_source == "Featured books":
         title = st.selectbox("Choose a book", list(BOOKS.keys()))
         book_id = BOOKS[title]
@@ -284,14 +289,6 @@ with cloud_column:
         st.metric("Unique words", f"{stats['unique_words']:,}")
     with metric_c:
         st.metric("Words shown", f"{max_words:,}")
-    st.download_button(
-        "Download word cloud PNG",
-        png,
-        file_name=f"cloud_{book_id}.png",
-        mime="image/png",
-        use_container_width=True,
-    )
-
 with insights_column:
     st.markdown('<div class="insight-kicker">Frequency profile</div>', unsafe_allow_html=True)
     st.markdown('<div class="insight-heading">Most frequent words</div>', unsafe_allow_html=True)
@@ -311,6 +308,13 @@ with insights_column:
     axis.spines["bottom"].set_color("#d9e2ec")
     figure.tight_layout(pad=0.6)
     st.pyplot(figure, use_container_width=True)
+    st.download_button(
+        "Download PNG",
+        png,
+        file_name=f"cloud_{book_id}.png",
+        mime="image/png",
+        use_container_width=True,
+    )
 
     st.markdown('<div class="insight-kicker">Top words</div>', unsafe_allow_html=True)
     max_count = max((count for _, count in stats["top_counts"]), default=1)
