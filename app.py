@@ -35,19 +35,13 @@ st.markdown(
         text-transform: uppercase;
     }
     .sidebar-copy { color: var(--muted); font-size: 0.8rem; line-height: 1.4; margin: 0 0 1rem; }
-    .control-heading { color: var(--navy-2); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; margin: 0.12rem 0 0.18rem; text-transform: uppercase; }
     .hero { padding: 0.15rem 0 0.7rem; margin: 0 0 0.7rem; }
-    .hero-eyebrow { margin-bottom: 0.2rem; }
-    .hero h1 { color: var(--navy) !important; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: clamp(2rem, 3.25vw, 3.25rem); font-weight: 800; letter-spacing: -0.06em; line-height: 0.98; margin: 0; max-width: 1100px; }
-    .hero p { color: var(--muted); font-size: 0.82rem; margin: 0.35rem 0 0; }
+    .hero h1 { color: var(--navy) !important; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: clamp(3.2rem, 5.2vw, 5.3rem); font-weight: 500; letter-spacing: -0.075em; line-height: 0.92; margin: 0; max-width: none; }
     .book-header { align-items: end; display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.35rem; padding: 0.2rem 0 0.35rem; }
     .book-title { color: var(--navy) !important; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: clamp(1.15rem, 1.8vw, 1.55rem); font-weight: 700; letter-spacing: -0.035em; margin: 0; }
     .book-id { background: transparent; border: 0; border-radius: 0; color: var(--navy) !important; font-size: 0.68rem; padding: 0 0 0.15rem; white-space: nowrap; }
     div[data-testid="stImage"] { background: transparent !important; border: 0 !important; border-radius: 0; box-shadow: none; margin: 0.3rem 0 0; padding: 0 !important; }
     div[data-testid="stImage"] img { border-radius: 0.35rem; display: block; height: auto !important; max-height: none !important; object-fit: contain; width: 100% !important; }
-    .insight-heading { color: var(--navy) !important; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; margin: 0.05rem 0 0.25rem; }
-    .insight-kicker { color: var(--navy-2); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; margin: 0 0 0.2rem; text-transform: uppercase; }
-    .insight-note { color: var(--muted) !important; font-size: 0.7rem; line-height: 1.25; margin: 0.2rem 0; }
     .rank-row { align-items: center; border-bottom: 1px solid var(--line); display: grid; gap: 0.55rem; grid-template-columns: 1fr auto; padding: 0.22rem 0; position: relative; }
     .rank-row::after { background: var(--navy-2); bottom: -1px; content: ""; height: 2px; left: 0; opacity: 0.3; position: absolute; width: var(--rank-width); }
     .rank-word { color: var(--ink); font-size: 0.84rem; }
@@ -75,7 +69,7 @@ st.markdown(
     @media (max-height: 800px) and (min-width: 901px) {
         [data-testid="stAppViewContainer"] .main .block-container, [data-testid="stMainBlockContainer"], .stMainBlockContainer { padding-top: 0.45rem !important; padding-bottom: 0.6rem !important; }
         .hero { margin-bottom: 0.35rem; padding-bottom: 0.45rem; }
-        .hero h1 { font-size: clamp(1.85rem, 3vw, 2.7rem); }
+        .hero h1 { font-size: clamp(2.8rem, 4.6vw, 4.6rem); }
         div[data-testid="stMetric"] { padding: 0.5rem 0.6rem 0.55rem; }
     }
     @media (max-width: 900px) { [data-testid="stAppViewContainer"] .main .block-container { padding-left: 0.7rem; padding-right: 0.7rem; } }
@@ -231,7 +225,6 @@ st.markdown(
 control_column, cloud_column, insights_column = st.columns([0.72, 1.55, 0.9], gap="large")
 
 with control_column:
-    st.markdown('<div class="control-heading">Library</div>', unsafe_allow_html=True)
     book_source = st.radio("Book source", ["Featured books", "Search Gutenberg"], horizontal=True)
     if book_source == "Featured books":
         title = st.selectbox("Choose a book", list(BOOKS.keys()))
@@ -254,13 +247,10 @@ with control_column:
             st.caption("Enter a title or ID to see matching books.")
             title = "Pride and Prejudice - Jane Austen"
             book_id = 1342
-    st.markdown('<div class="control-heading">Shape</div>', unsafe_allow_html=True)
     shape = st.selectbox("Word cloud shape", ["Rectangle", "Circle", "Diamond", "Heart"])
     max_words = st.slider("Maximum words", 50, 400, 200, step=25)
-    st.markdown('<div class="control-heading">Appearance</div>', unsafe_allow_html=True)
     colormap = st.selectbox("Colour scheme", ["viridis", "plasma", "inferno", "magma", "cividis", "Dark2", "tab10", "copper"])
     background = st.selectbox("Background", ["white", "black", "lightyellow", "lightgrey"])
-    st.markdown('<div class="control-heading">Refine</div>', unsafe_allow_html=True)
     extra_raw = st.text_input("Words to exclude (comma-separated)", "said, mr, mrs")
     extra = [word.strip() for word in extra_raw.split(",") if word.strip()]
 
@@ -280,8 +270,6 @@ with cloud_column:
     )
     st.image(png, use_container_width=True)
 
-    st.markdown('<div class="insight-kicker">Book snapshot</div>', unsafe_allow_html=True)
-    st.markdown('<div class="insight-heading">What stands out</div>', unsafe_allow_html=True)
     metric_a, metric_b, metric_c = st.columns(3, gap="small")
     with metric_a:
         st.metric("Total words", f"{stats['total_words']:,}")
@@ -290,8 +278,6 @@ with cloud_column:
     with metric_c:
         st.metric("Words shown", f"{max_words:,}")
 with insights_column:
-    st.markdown('<div class="insight-kicker">Frequency profile</div>', unsafe_allow_html=True)
-    st.markdown('<div class="insight-heading">Most frequent words</div>', unsafe_allow_html=True)
     chart_words = [word for word, _ in stats["top_counts"]][::-1]
     chart_counts = [count for _, count in stats["top_counts"]][::-1]
     figure, axis = plt.subplots(figsize=(5.1, 2.35))
@@ -316,7 +302,6 @@ with insights_column:
         use_container_width=True,
     )
 
-    st.markdown('<div class="insight-kicker">Top words</div>', unsafe_allow_html=True)
     max_count = max((count for _, count in stats["top_counts"]), default=1)
     for rank, (word, count) in enumerate(stats["top_counts"][:8], start=1):
         rank_width = round((count / max_count) * 100, 1)
