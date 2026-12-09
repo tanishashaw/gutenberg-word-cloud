@@ -3,6 +3,7 @@ import re
 from collections import Counter
 
 import matplotlib.pyplot as plt
+import numpy as np
 import requests
 import streamlit as st
 from wordcloud import STOPWORDS, WordCloud
@@ -42,10 +43,8 @@ st.markdown(
     .book-header { align-items: end; border-bottom: 2px solid var(--navy); display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.35rem; padding: 0.2rem 0 0.35rem; }
     .book-title { color: var(--navy) !important; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.15rem, 1.8vw, 1.55rem); font-weight: 700; letter-spacing: -0.035em; margin: 0; }
     .book-id { background: transparent; border: 0; border-bottom: 1px solid var(--navy); border-radius: 0; color: var(--navy) !important; font-size: 0.68rem; padding: 0 0 0.15rem; white-space: nowrap; }
-    div[data-testid="stImage"] { background: var(--cream-2); border: 1px solid var(--line); border-radius: 0.9rem; box-shadow: 0 10px 28px rgba(11, 35, 66, 0.06); padding: 0.4rem; }
-    div[data-testid="stImage"] img { border-radius: 0.65rem; display: block; height: min(30vh, 360px); max-height: 360px; object-fit: contain; }
-    .cloud-label { align-items: center; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; margin: 0.05rem 0 0.2rem; padding-bottom: 0.2rem; }
-    .cloud-label span:last-child { color: var(--muted); font-size: 0.78rem; }
+    div[data-testid="stImage"] { background: transparent !important; border: 0 !important; border-radius: 0; box-shadow: none; margin: 0.3rem 0 0; padding: 0 !important; }
+    div[data-testid="stImage"] img { border-radius: 0.35rem; display: block; height: auto !important; max-height: none !important; object-fit: contain; width: 100% !important; }
     .insight-heading { color: var(--navy) !important; font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; margin: 0.05rem 0 0.25rem; }
     .insight-kicker { color: var(--navy-2); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; margin: 0 0 0.2rem; text-transform: uppercase; }
     .insight-note { color: var(--muted) !important; font-size: 0.7rem; line-height: 1.25; margin: 0.2rem 0; }
@@ -72,10 +71,9 @@ st.markdown(
         [data-testid="stAppViewContainer"] .main .block-container, [data-testid="stMainBlockContainer"], .stMainBlockContainer { padding-top: 0.45rem !important; padding-bottom: 0.6rem !important; }
         .hero { margin-bottom: 0.35rem; padding-bottom: 0.45rem; }
         .hero h1 { font-size: clamp(1.85rem, 3vw, 2.7rem); }
-        div[data-testid="stImage"] img { height: min(25vh, 300px) !important; max-height: 300px !important; }
         div[data-testid="stMetric"] { padding: 0.5rem 0.6rem 0.55rem; }
     }
-    @media (max-width: 900px) { [data-testid="stAppViewContainer"] .main .block-container { padding-left: 0.7rem; padding-right: 0.7rem; } div[data-testid="stImage"] img { height: 28vh; } }
+    @media (max-width: 900px) { [data-testid="stAppViewContainer"] .main .block-container { padding-left: 0.7rem; padding-right: 0.7rem; } }
     </style>
     """,
     unsafe_allow_html=True,
@@ -92,6 +90,30 @@ BOOKS = {
     "The Picture of Dorian Gray - Oscar Wilde": 174,
     "Jane Eyre - Charlotte Bronte": 1260,
     "Heart of Darkness - Joseph Conrad": 219,
+}
+
+STRUCTURAL_STOPWORDS = {
+    "chapter",
+    "chapters",
+    "volume",
+    "vol",
+    "book",
+    "books",
+    "contents",
+    "content",
+    "illustration",
+    "illustrations",
+    "page",
+    "pages",
+    "part",
+    "project",
+    "gutenberg",
+    "ebook",
+    "ebooks",
+    "copyright",
+    "www",
+    "http",
+    "https",
 }
 
 
@@ -143,11 +165,36 @@ def strip_boilerplate(text):
 
 
 @st.cache_data(show_spinner=False)
-def build_cloud(book_id, extra, max_words, colormap, background):
+def shape_mask(shape, width=1200, height=700):
+    if shape == "Rectangle":
+        return None
+
+    y, x = np.ogrid[:height, :width]
+    center_x, center_y = width / 2, height / 2
+    normalized_x = (x - center_x) / (width * 0.44)
+    normalized_y = (y - center_y) / (height * 0.43)
+
+    if shape == "Circle":
+        inside = normalized_x**2 + normalized_y**2 <= 1
+    elif shape == "Diamond":
+        inside = np.abs(normalized_x) + np.abs(normalized_y) <= 1
+    elif shape == "Heart":
+        heart_x = (x - center_x) / (width * 0.34)
+        heart_y = -(y - center_y) / (height * 0.38)
+        inside = (heart_x**2 + heart_y**2 - 1) ** 3 - heart_x**2 * heart_y**3 <= 0
+    else:
+        inside = np.ones((height, width), dtype=bool)
+
+    return np.where(inside, 0, 255).astype(np.uint8)
+
+
+def build_cloud(book_id, extra, max_words, colormap, background, shape):
     text = strip_boilerplate(fetch_gutenberg(book_id))
-    stopwords = set(STOPWORDS) | {word.lower() for word in extra}
+    stopwords = set(STOPWORDS) | STRUCTURAL_STOPWORDS | {word.lower() for word in extra}
     tokens = re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)?", text.lower())
     filtered_counts = Counter(token for token in tokens if token not in stopwords)
+    if not filtered_counts:
+        raise ValueError("No usable words remain after exclusions.")
     word_cloud = WordCloud(
         width=1200,
         height=700,
@@ -155,8 +202,12 @@ def build_cloud(book_id, extra, max_words, colormap, background):
         stopwords=stopwords,
         max_words=max_words,
         colormap=colormap,
+        mask=shape_mask(shape),
         collocations=False,
-    ).generate(text)
+        min_font_size=10,
+        prefer_horizontal=0.9,
+        random_state=42,
+    ).generate_from_frequencies(filtered_counts)
     buffer = io.BytesIO()
     word_cloud.to_image().save(buffer, format="PNG")
     stats = {
@@ -200,6 +251,7 @@ with left_column:
             title = "Pride and Prejudice - Jane Austen"
             book_id = 1342
     st.markdown('<div class="control-heading">Shape</div>', unsafe_allow_html=True)
+    shape = st.selectbox("Word cloud shape", ["Rectangle", "Circle", "Diamond", "Heart"])
     max_words = st.slider("Maximum words", 50, 400, 200, step=25)
     st.markdown('<div class="control-heading">Appearance</div>', unsafe_allow_html=True)
     colormap = st.selectbox("Colour scheme", ["viridis", "plasma", "inferno", "magma", "cividis", "Dark2", "tab10", "copper"])
@@ -213,7 +265,7 @@ with dashboard_column:
     try:
         with st.spinner("Fetching book and building word cloud..."):
             png, frequencies, stats = build_cloud(
-                book_id, tuple(extra), max_words, colormap, background
+                book_id, tuple(extra), max_words, colormap, background, shape
             )
     except ValueError:
         st.error("Project Gutenberg could not be reached. Please try again in a few minutes.")
@@ -223,12 +275,7 @@ with dashboard_column:
         f'<div class="book-header"><p class="book-title">{title}</p><span class="book-id">Gutenberg {book_id}</span></div>',
         unsafe_allow_html=True,
     )
-    st.markdown(
-        f'<div class="cloud-label"><span class="cloud-eyebrow">Word portrait</span><span>{max_words} words · {colormap}</span></div>',
-        unsafe_allow_html=True,
-    )
     st.image(png, use_container_width=True)
-    st.markdown('<p class="insight-note">The larger a word appears, the more often it occurs in the selected book after exclusions.</p>', unsafe_allow_html=True)
 
     snapshot_column, chart_column = st.columns([1.1, 1], gap="large")
 
