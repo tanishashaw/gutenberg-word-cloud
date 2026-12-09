@@ -223,9 +223,9 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-left_column, dashboard_column = st.columns([0.72, 2.28], gap="large")
+control_column, cloud_column, insights_column = st.columns([0.72, 1.55, 0.9], gap="large")
 
-with left_column:
+with control_column:
     st.markdown('<div class="control-panel">', unsafe_allow_html=True)
     st.markdown('<div class="control-heading">Library</div>', unsafe_allow_html=True)
     book_source = st.radio("Book source", ["Featured books", "Search Gutenberg"])
@@ -261,7 +261,7 @@ with left_column:
     extra = [word.strip() for word in extra_raw.split(",") if word.strip()]
     st.markdown('</div>', unsafe_allow_html=True)
 
-with dashboard_column:
+with cloud_column:
     try:
         with st.spinner("Fetching book and building word cloud..."):
             png, frequencies, stats = build_cloud(
@@ -277,51 +277,44 @@ with dashboard_column:
     )
     st.image(png, use_container_width=True)
 
-    snapshot_column, chart_column = st.columns([1.1, 1], gap="large")
+with insights_column:
+    st.markdown('<div class="insight-kicker">Book snapshot</div>', unsafe_allow_html=True)
+    st.markdown('<div class="insight-heading">What stands out</div>', unsafe_allow_html=True)
+    st.metric("Total words", f"{stats['total_words']:,}")
+    st.metric("Unique words", f"{stats['unique_words']:,}")
+    st.metric("Words shown", f"{max_words:,}")
+    st.download_button(
+        "Download word cloud PNG",
+        png,
+        file_name=f"cloud_{book_id}.png",
+        mime="image/png",
+        use_container_width=True,
+    )
 
-    with snapshot_column:
-        st.markdown('<div class="insight-kicker">Book snapshot</div>', unsafe_allow_html=True)
-        st.markdown('<div class="insight-heading">What stands out</div>', unsafe_allow_html=True)
-        metric_a, metric_b, metric_c = st.columns(3)
-        with metric_a:
-            st.metric("Total words", f"{stats['total_words']:,}")
-        with metric_b:
-            st.metric("Unique words", f"{stats['unique_words']:,}")
-        with metric_c:
-            st.metric("Words shown", f"{max_words:,}")
-        st.download_button(
-            "Download word cloud PNG",
-            png,
-            file_name=f"cloud_{book_id}.png",
-            mime="image/png",
-            use_container_width=True,
+    st.markdown('<div class="insight-kicker">Frequency profile</div>', unsafe_allow_html=True)
+    st.markdown('<div class="insight-heading">Most frequent words</div>', unsafe_allow_html=True)
+    chart_words = [word for word, _ in stats["top_counts"]][::-1]
+    chart_counts = [count for _, count in stats["top_counts"]][::-1]
+    figure, axis = plt.subplots(figsize=(5.1, 2.35))
+    figure.patch.set_facecolor("#f7f9fc")
+    axis.set_facecolor("#f7f9fc")
+    axis.barh(chart_words, chart_counts, color="#244f83", height=0.62)
+    axis.tick_params(axis="both", colors="#6b7682", labelsize=7)
+    axis.set_xlabel("Occurrences", color="#6b7682", fontsize=7)
+    axis.grid(axis="x", color="#d9e2ec", linewidth=0.8)
+    axis.set_axisbelow(True)
+    axis.spines["top"].set_visible(False)
+    axis.spines["right"].set_visible(False)
+    axis.spines["left"].set_color("#d9e2ec")
+    axis.spines["bottom"].set_color("#d9e2ec")
+    figure.tight_layout(pad=0.6)
+    st.pyplot(figure, use_container_width=True)
+
+    st.markdown('<div class="insight-kicker">Top words</div>', unsafe_allow_html=True)
+    max_count = max((count for _, count in stats["top_counts"]), default=1)
+    for rank, (word, count) in enumerate(stats["top_counts"][:8], start=1):
+        rank_width = round((count / max_count) * 100, 1)
+        st.markdown(
+            f'<div class="rank-row" style="--rank-width:{rank_width}%"><span class="rank-word"><span class="rank-number">{rank:02d}</span>{word}</span><span class="rank-count">{count:,} occurrences</span></div>',
+            unsafe_allow_html=True,
         )
-
-        st.markdown('<div class="insight-kicker">Top words</div>', unsafe_allow_html=True)
-        max_count = max((count for _, count in stats["top_counts"]), default=1)
-        for rank, (word, count) in enumerate(stats["top_counts"][:8], start=1):
-            rank_width = round((count / max_count) * 100, 1)
-            st.markdown(
-                f'<div class="rank-row" style="--rank-width:{rank_width}%"><span class="rank-word"><span class="rank-number">{rank:02d}</span>{word}</span><span class="rank-count">{count:,} occurrences</span></div>',
-                unsafe_allow_html=True,
-            )
-
-    with chart_column:
-        st.markdown('<div class="insight-kicker">Frequency profile</div>', unsafe_allow_html=True)
-        st.markdown('<div class="insight-heading">Most frequent words</div>', unsafe_allow_html=True)
-        chart_words = [word for word, _ in stats["top_counts"]][::-1]
-        chart_counts = [count for _, count in stats["top_counts"]][::-1]
-        figure, axis = plt.subplots(figsize=(6, 2.4))
-        figure.patch.set_facecolor("#f7f9fc")
-        axis.set_facecolor("#f7f9fc")
-        axis.barh(chart_words, chart_counts, color="#244f83", height=0.62)
-        axis.tick_params(axis="both", colors="#6b7682", labelsize=8)
-        axis.set_xlabel("Occurrences", color="#6b7682", fontsize=8)
-        axis.grid(axis="x", color="#d9e2ec", linewidth=0.8)
-        axis.set_axisbelow(True)
-        axis.spines["top"].set_visible(False)
-        axis.spines["right"].set_visible(False)
-        axis.spines["left"].set_color("#d9e2ec")
-        axis.spines["bottom"].set_color("#d9e2ec")
-        figure.tight_layout()
-        st.pyplot(figure, use_container_width=True)
