@@ -14,7 +14,7 @@ st.set_page_config(page_title="Gutenberg Word Clouds", layout="wide")
 st.markdown(
     """
     <style>
-    :root { --navy: #0b2342; --navy-2: #174a7e; --cream: #ffffff; --cream-2: #f7f9fc; --line: #d9e2ec; --ink: #0b2342; --muted: #5e7085; --accent: #244f83; }
+    :root { --navy: #1c39bb; --navy-2: #1c39bb; --cream: #ffffff; --cream-2: #f6f8ff; --line: #d5dcf8; --ink: #1c39bb; --muted: #5a69a2; --accent: #1c39bb; }
     html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
     .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"], .main { background: #ffffff !important; color: var(--ink) !important; }
     [data-testid="stAppViewContainer"] > .main { padding-top: 0 !important; }
@@ -47,10 +47,14 @@ st.markdown(
     .rank-word { color: var(--ink); font-size: 0.84rem; }
     .rank-number { color: var(--muted); display: inline-block; font-size: 0.64rem; margin-right: 0.55rem; min-width: 1.2rem; }
     .rank-count { color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+    .insight-callout { background: var(--cream-2); border: 1px solid var(--line); border-top: 3px solid var(--navy); border-radius: 0.75rem; margin: 0 0 0.7rem; padding: 0.65rem 0.75rem 0.7rem; }
+    .insight-callout-label { color: var(--muted); font-size: 0.62rem; margin: 0 0 0.25rem; }
+    .insight-callout-value { color: var(--navy); font-size: 1.08rem; font-weight: 700; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
+    .insight-callout-meta { color: var(--muted); font-size: 0.7rem; margin: 0.18rem 0 0; }
     .word-chip { background: var(--cream-2); border: 1px solid var(--line); border-radius: 999px; display: inline-block; font-size: 0.84rem; margin: 0 0.35rem 0.45rem 0; padding: 0.45rem 0.7rem; }
     div[data-testid="stMetric"] { background: var(--cream-2); border: 1px solid var(--line); border-top: 3px solid var(--navy-2); border-radius: 0.75rem; padding: 0.65rem 0.75rem 0.7rem; }
     div[data-testid="stMetricLabel"] { font-size: 0.62rem; }
-    div[data-testid="stMetricLabel"] p, div[data-testid="stMetricValue"] div { color: #17202a !important; }
+    div[data-testid="stMetricLabel"] p, div[data-testid="stMetricValue"] div { color: var(--navy) !important; }
     div[data-testid="stMetricValue"] { font-size: 1.05rem; }
     div[data-testid="stDownloadButton"] button,
     div[data-testid="stDownloadButton"] button p,
@@ -213,6 +217,7 @@ def build_cloud(book_id, extra, max_words, colormap, background, shape):
         "total_words": len(tokens),
         "unique_words": len(set(tokens)),
         "top_counts": filtered_counts.most_common(10),
+        "longest_word": max(filtered_counts, key=lambda word: (len(word), filtered_counts[word], word), default="—"),
     }
     return buffer.getvalue(), word_cloud.words_, stats
 
@@ -278,22 +283,11 @@ with cloud_column:
     with metric_c:
         st.metric("Words shown", f"{max_words:,}")
 with insights_column:
-    chart_words = [word for word, _ in stats["top_counts"]][::-1]
-    chart_counts = [count for _, count in stats["top_counts"]][::-1]
-    figure, axis = plt.subplots(figsize=(5.1, 2.35))
-    figure.patch.set_facecolor("#f7f9fc")
-    axis.set_facecolor("#f7f9fc")
-    axis.barh(chart_words, chart_counts, color="#244f83", height=0.62)
-    axis.tick_params(axis="both", colors="#6b7682", labelsize=7)
-    axis.set_xlabel("Occurrences", color="#6b7682", fontsize=7)
-    axis.grid(axis="x", color="#d9e2ec", linewidth=0.8)
-    axis.set_axisbelow(True)
-    axis.spines["top"].set_visible(False)
-    axis.spines["right"].set_visible(False)
-    axis.spines["left"].set_color("#d9e2ec")
-    axis.spines["bottom"].set_color("#d9e2ec")
-    figure.tight_layout(pad=0.6)
-    st.pyplot(figure, use_container_width=True)
+    longest_word = stats["longest_word"]
+    st.markdown(
+        f'<div class="insight-callout"><p class="insight-callout-label">Longest word</p><p class="insight-callout-value">{longest_word}</p><p class="insight-callout-meta">{len(longest_word)} letters</p></div>',
+        unsafe_allow_html=True,
+    )
     st.download_button(
         "Download PNG",
         png,
@@ -303,9 +297,26 @@ with insights_column:
     )
 
     max_count = max((count for _, count in stats["top_counts"]), default=1)
-    for rank, (word, count) in enumerate(stats["top_counts"][:8], start=1):
+    for rank, (word, count) in enumerate(stats["top_counts"][:10], start=1):
         rank_width = round((count / max_count) * 100, 1)
         st.markdown(
             f'<div class="rank-row" style="--rank-width:{rank_width}%"><span class="rank-word"><span class="rank-number">{rank:02d}</span>{word}</span><span class="rank-count">{count:,} occurrences</span></div>',
             unsafe_allow_html=True,
         )
+
+    chart_words = [word for word, _ in stats["top_counts"]][::-1]
+    chart_counts = [count for _, count in stats["top_counts"]][::-1]
+    figure, axis = plt.subplots(figsize=(5.1, 2.35))
+    figure.patch.set_facecolor("#f6f8ff")
+    axis.set_facecolor("#f6f8ff")
+    axis.barh(chart_words, chart_counts, color="#1c39bb", height=0.62)
+    axis.tick_params(axis="both", colors="#5a69a2", labelsize=7)
+    axis.set_xlabel("Occurrences", color="#5a69a2", fontsize=7)
+    axis.grid(axis="x", color="#d5dcf8", linewidth=0.8)
+    axis.set_axisbelow(True)
+    axis.spines["top"].set_visible(False)
+    axis.spines["right"].set_visible(False)
+    axis.spines["left"].set_color("#d5dcf8")
+    axis.spines["bottom"].set_color("#d5dcf8")
+    figure.tight_layout(pad=0.6)
+    st.pyplot(figure, use_container_width=True)
