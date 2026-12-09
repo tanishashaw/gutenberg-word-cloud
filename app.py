@@ -14,11 +14,14 @@ st.markdown(
     """
     <style>
     :root { --navy: #0b2342; --navy-2: #174a7e; --cream: #ffffff; --cream-2: #f7f9fc; --line: #d9e2ec; --ink: #0b2342; --muted: #5e7085; --accent: #244f83; }
+    html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
     .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"], .main { background: #ffffff !important; color: var(--ink) !important; }
+    [data-testid="stAppViewContainer"] > .main { padding-top: 0 !important; }
     .main .block-container { background: #ffffff; border-radius: 1.25rem; box-sizing: border-box; min-height: calc(100vh - 0.6rem); }
     section[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] { display: none !important; }
-    .main .block-container { max-width: 1540px; padding: 0.65rem 1.25rem 0.75rem; }
-    .control-panel { background: transparent; border-left: 2px solid var(--navy); border-radius: 0; padding: 0.15rem 0.8rem 0.1rem; margin: 0.15rem 0 0.35rem; }
+    [data-testid="stAppViewContainer"] .main .block-container, [data-testid="stMainBlockContainer"], .stMainBlockContainer { margin: 0 !important; max-width: none !important; padding: 0.75rem 1.5rem 1.25rem !important; width: 100% !important; }
+    header[data-testid="stHeader"] { display: none !important; height: 0 !important; }
+    .control-panel { background: var(--cream-2); border: 1px solid var(--line); border-radius: 1rem; box-sizing: border-box; padding: 0.85rem 1rem 0.7rem; margin: 0.1rem 0 0.35rem; }
     .control-panel label, .control-panel p, .control-panel div { color: var(--ink) !important; }
     h1, h2, h3, p, label, [data-testid="stMarkdownContainer"] { color: var(--ink) !important; }
     body, .stApp { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
@@ -32,15 +35,15 @@ st.markdown(
     }
     .sidebar-copy { color: var(--muted); font-size: 0.8rem; line-height: 1.4; margin: 0 0 1rem; }
     .control-heading { color: var(--navy-2); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; margin: 0.12rem 0 0.18rem; text-transform: uppercase; }
-    .hero { border-bottom: 1px solid var(--line); padding: 0.1rem 0 0.65rem; }
-    .hero-eyebrow { margin-bottom: 0.15rem; }
-    .hero h1 { color: var(--navy) !important; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.1rem, 3.8vw, 3.8rem); font-weight: 700; letter-spacing: -0.055em; line-height: 0.95; margin: 0; max-width: 1000px; }
-    .hero p { color: var(--muted); font-size: 0.78rem; margin: 0.25rem 0 0; }
+    .hero { border-bottom: 1px solid var(--line); padding: 0.15rem 0 0.7rem; margin: 0 0 0.7rem; }
+    .hero-eyebrow { margin-bottom: 0.2rem; }
+    .hero h1 { color: var(--navy) !important; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: clamp(2rem, 3.25vw, 3.25rem); font-weight: 800; letter-spacing: -0.06em; line-height: 0.98; margin: 0; max-width: 1100px; }
+    .hero p { color: var(--muted); font-size: 0.82rem; margin: 0.35rem 0 0; }
     .book-header { align-items: end; border-bottom: 2px solid var(--navy); display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.35rem; padding: 0.2rem 0 0.35rem; }
     .book-title { color: var(--navy) !important; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.15rem, 1.8vw, 1.55rem); font-weight: 700; letter-spacing: -0.035em; margin: 0; }
     .book-id { background: transparent; border: 0; border-bottom: 1px solid var(--navy); border-radius: 0; color: var(--navy) !important; font-size: 0.68rem; padding: 0 0 0.15rem; white-space: nowrap; }
-    div[data-testid="stImage"] { background: var(--cream-2); border: 1px solid var(--line); border-radius: 0.45rem; padding: 0.35rem; }
-    div[data-testid="stImage"] img { border-radius: 0.8rem; display: block; height: min(30vh, 360px); max-height: 360px; object-fit: contain; }
+    div[data-testid="stImage"] { background: var(--cream-2); border: 1px solid var(--line); border-radius: 0.9rem; box-shadow: 0 10px 28px rgba(11, 35, 66, 0.06); padding: 0.4rem; }
+    div[data-testid="stImage"] img { border-radius: 0.65rem; display: block; height: min(30vh, 360px); max-height: 360px; object-fit: contain; }
     .cloud-label { align-items: center; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; margin: 0.05rem 0 0.2rem; padding-bottom: 0.2rem; }
     .cloud-label span:last-child { color: var(--muted); font-size: 0.78rem; }
     .insight-heading { color: var(--navy) !important; font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; margin: 0.05rem 0 0.25rem; }
@@ -52,18 +55,27 @@ st.markdown(
     .rank-number { color: var(--muted); display: inline-block; font-size: 0.64rem; margin-right: 0.55rem; min-width: 1.2rem; }
     .rank-count { color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
     .word-chip { background: var(--cream-2); border: 1px solid var(--line); border-radius: 999px; display: inline-block; font-size: 0.84rem; margin: 0 0.35rem 0.45rem 0; padding: 0.45rem 0.7rem; }
-    div[data-testid="stMetric"] { background: transparent; border: 0; border-top: 2px solid var(--navy); border-radius: 0; padding: 0.2rem 0.1rem 0.35rem; }
+    div[data-testid="stMetric"] { background: var(--cream-2); border: 1px solid var(--line); border-top: 3px solid var(--navy-2); border-radius: 0.75rem; padding: 0.65rem 0.75rem 0.7rem; }
     div[data-testid="stMetricLabel"] { font-size: 0.62rem; }
     div[data-testid="stMetricLabel"] p, div[data-testid="stMetricValue"] div { color: #17202a !important; }
-    div[data-testid="stMetricValue"] { font-size: 1rem; }
-    div[data-testid="stDownloadButton"] button { background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 0.25rem; color: #ffffff !important; font-weight: 700; min-height: 1.9rem; }
-    div[data-baseweb="select"] > div, div[data-baseweb="input"] > div { background: #ffffff !important; border-color: var(--line) !important; }
+    div[data-testid="stMetricValue"] { font-size: 1.05rem; }
+    div[data-testid="stDownloadButton"] button { background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 0.55rem; color: #ffffff !important; font-weight: 700; min-height: 2.2rem; }
+    div[data-testid="stSelectbox"] [data-baseweb="select"] > div, div[data-testid="stTextInput"] [data-baseweb="input"], div[data-testid="stTextInput"] input { background: #ffffff !important; border-color: var(--line) !important; color: var(--ink) !important; }
+    div[data-testid="stSelectbox"] [data-baseweb="select"] span, div[data-testid="stTextInput"] input::placeholder { color: var(--ink) !important; }
     div[data-testid="stTextInput"] input { color: var(--ink) !important; }
     div[data-testid="stRadio"] label > div:first-child { border-color: var(--navy) !important; }
     div[data-testid="stSlider"] div[role="slider"] { background: var(--navy) !important; border-color: var(--navy) !important; }
-    div[data-testid="stRadio"] { margin-bottom: -0.35rem; }
-    div[data-testid="stSelectbox"], div[data-testid="stTextInput"], div[data-testid="stSlider"] { margin-bottom: -0.28rem; }
-    @media (max-width: 900px) { .main .block-container { padding-left: 0.7rem; padding-right: 0.7rem; } div[data-testid="stImage"] img { height: 28vh; } }
+    div[data-testid="stRadio"] { margin-bottom: -0.15rem; }
+    div[data-testid="stSelectbox"], div[data-testid="stTextInput"], div[data-testid="stSlider"] { margin-bottom: -0.1rem; }
+    [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] { margin-bottom: 0.15rem; }
+    @media (max-height: 800px) and (min-width: 901px) {
+        [data-testid="stAppViewContainer"] .main .block-container, [data-testid="stMainBlockContainer"], .stMainBlockContainer { padding-top: 0.45rem !important; padding-bottom: 0.6rem !important; }
+        .hero { margin-bottom: 0.35rem; padding-bottom: 0.45rem; }
+        .hero h1 { font-size: clamp(1.85rem, 3vw, 2.7rem); }
+        div[data-testid="stImage"] img { height: min(25vh, 300px) !important; max-height: 300px !important; }
+        div[data-testid="stMetric"] { padding: 0.5rem 0.6rem 0.55rem; }
+    }
+    @media (max-width: 900px) { [data-testid="stAppViewContainer"] .main .block-container { padding-left: 0.7rem; padding-right: 0.7rem; } div[data-testid="stImage"] img { height: 28vh; } }
     </style>
     """,
     unsafe_allow_html=True,
@@ -253,16 +265,16 @@ with dashboard_column:
         chart_words = [word for word, _ in stats["top_counts"]][::-1]
         chart_counts = [count for _, count in stats["top_counts"]][::-1]
         figure, axis = plt.subplots(figsize=(6, 2.4))
-        figure.patch.set_facecolor("#fffdf6")
-        axis.set_facecolor("#fffdf6")
+        figure.patch.set_facecolor("#f7f9fc")
+        axis.set_facecolor("#f7f9fc")
         axis.barh(chart_words, chart_counts, color="#244f83", height=0.62)
         axis.tick_params(axis="both", colors="#6b7682", labelsize=8)
         axis.set_xlabel("Occurrences", color="#6b7682", fontsize=8)
-        axis.grid(axis="x", color="#d8d8cf", linewidth=0.8)
+        axis.grid(axis="x", color="#d9e2ec", linewidth=0.8)
         axis.set_axisbelow(True)
         axis.spines["top"].set_visible(False)
         axis.spines["right"].set_visible(False)
-        axis.spines["left"].set_color("#d8d8cf")
-        axis.spines["bottom"].set_color("#d8d8cf")
+        axis.spines["left"].set_color("#d9e2ec")
+        axis.spines["bottom"].set_color("#d9e2ec")
         figure.tight_layout()
         st.pyplot(figure, use_container_width=True)
