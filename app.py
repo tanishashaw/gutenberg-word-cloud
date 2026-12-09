@@ -47,7 +47,7 @@ st.markdown(
     .rank-word { color: var(--ink); font-size: 0.84rem; }
     .rank-number { color: var(--muted); display: inline-block; font-size: 0.64rem; margin-right: 0.55rem; min-width: 1.2rem; }
     .rank-count { color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
-    .insight-callout { background: var(--cream-2); border: 1px solid var(--line); border-top: 3px solid var(--navy); border-radius: 0.75rem; margin: 0 0 0.7rem; padding: 0.65rem 0.75rem 0.7rem; }
+    .insight-callout { background: var(--cream-2); border: 1px solid var(--line); border-top: 3px solid var(--navy); border-radius: 0.75rem; box-sizing: border-box; height: 100%; margin: 0; min-height: 7.4rem; padding: 0.65rem 0.75rem 0.7rem; }
     .insight-callout-label { color: var(--muted); font-size: 0.62rem; margin: 0 0 0.25rem; }
     .insight-callout-value { color: var(--navy); font-size: 1.08rem; font-weight: 700; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
     .insight-callout-meta { color: var(--muted); font-size: 0.7rem; margin: 0.18rem 0 0; }
@@ -59,14 +59,17 @@ st.markdown(
     div[data-testid="stDownloadButton"] button,
     div[data-testid="stDownloadButton"] button p,
     div[data-testid="stDownloadButton"] button span,
-    div[data-testid="stDownloadButton"] button div { background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 0.55rem; color: #ffffff !important; font-weight: 700; min-height: 2.2rem; }
-    div[data-testid="stSelectbox"] [data-baseweb="select"] > div, div[data-testid="stTextInput"] [data-baseweb="input"], div[data-testid="stTextInput"] input { background: #ffffff !important; border-color: var(--line) !important; color: var(--ink) !important; }
-    div[data-testid="stSelectbox"] [data-baseweb="select"] span, div[data-testid="stTextInput"] input::placeholder { color: var(--ink) !important; }
+    div[data-testid="stDownloadButton"] button div { align-items: center; background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 0.75rem; color: #ffffff !important; display: flex; font-weight: 700; height: 100%; justify-content: center; min-height: 7.4rem; }
+    div[data-testid="stSelectbox"] [data-baseweb="select"], div[data-testid="stSelectbox"] [data-baseweb="select"] > div, div[data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"], div[data-testid="stTextInput"] [data-baseweb="input"], div[data-testid="stTextInput"] input { background: #ffffff !important; border: 1px solid var(--line) !important; box-shadow: none !important; color: var(--ink) !important; }
+    div[data-testid="stSelectbox"] [data-baseweb="select"] *, div[data-testid="stSelectbox"] [data-baseweb="select"] span, div[data-testid="stTextInput"] input::placeholder { color: var(--ink) !important; }
     div[data-testid="stTextInput"] input { color: var(--ink) !important; }
-    div[data-testid="stRadio"] label > div:first-child { border-color: var(--navy) !important; }
+    div[data-testid="stRadio"] [data-baseweb="radio"] > div:first-child, div[data-testid="stRadio"] label > div:first-child { background: #ffffff !important; border-color: var(--navy) !important; }
+    div[data-testid="stRadio"] [data-baseweb="radio"][aria-checked="true"] > div:first-child, div[data-testid="stRadio"] [data-baseweb="radio"][data-checked="true"] > div:first-child, div[data-testid="stRadio"] label[aria-checked="true"] > div:first-child { background: var(--navy) !important; border-color: var(--navy) !important; }
     div[data-testid="stRadio"] [role="radiogroup"] { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 0.9rem !important; white-space: nowrap; }
     div[data-testid="stRadio"] [role="radiogroup"] > label { flex: 0 0 auto !important; width: auto !important; }
-    div[data-testid="stSlider"] div[role="slider"] { background: var(--navy) !important; border-color: var(--navy) !important; }
+    div[data-testid="stSlider"] [data-baseweb="slider"] > div > div { background: var(--line) !important; }
+    div[data-testid="stSlider"] [data-baseweb="slider"] > div > div > div { background: var(--navy) !important; }
+    div[data-testid="stSlider"] div[role="slider"] { background: var(--navy) !important; border-color: var(--navy) !important; box-shadow: 0 0 0 1px var(--navy) !important; }
     div[data-testid="stRadio"] { margin-bottom: -0.15rem; }
     div[data-testid="stSelectbox"], div[data-testid="stTextInput"], div[data-testid="stSlider"] { margin-bottom: -0.1rem; }
     [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] { margin-bottom: 0.15rem; }
@@ -283,18 +286,21 @@ with cloud_column:
     with metric_c:
         st.metric("Words shown", f"{max_words:,}")
 with insights_column:
-    longest_word = stats["longest_word"]
-    st.markdown(
-        f'<div class="insight-callout"><p class="insight-callout-label">Longest word</p><p class="insight-callout-value">{longest_word}</p><p class="insight-callout-meta">{len(longest_word)} letters</p></div>',
-        unsafe_allow_html=True,
-    )
-    st.download_button(
-        "Download PNG",
-        png,
-        file_name=f"cloud_{book_id}.png",
-        mime="image/png",
-        use_container_width=True,
-    )
+    download_column, longest_column = st.columns([1, 1], gap="small")
+    with download_column:
+        st.download_button(
+            "Download PNG",
+            png,
+            file_name=f"cloud_{book_id}.png",
+            mime="image/png",
+            use_container_width=True,
+        )
+    with longest_column:
+        longest_word = stats["longest_word"]
+        st.markdown(
+            f'<div class="insight-callout"><p class="insight-callout-label">Longest word</p><p class="insight-callout-value">{longest_word}</p><p class="insight-callout-meta">{len(longest_word)} letters</p></div>',
+            unsafe_allow_html=True,
+        )
 
     max_count = max((count for _, count in stats["top_counts"]), default=1)
     for rank, (word, count) in enumerate(stats["top_counts"][:10], start=1):
