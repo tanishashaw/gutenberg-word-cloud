@@ -219,14 +219,13 @@ def build_cloud(book_id, extra, max_words, colormap, background, shape):
 
 
 st.markdown(
-    '<div class="hero"><div class="hero-eyebrow">A visual reading tool</div><h1>Project Gutenberg Word Clouds</h1><p>Turn a classic into a portrait of its language.</p></div>',
+    '<div class="hero"><h1>Project Gutenberg Word Clouds</h1></div>',
     unsafe_allow_html=True,
 )
 
 control_column, cloud_column, insights_column = st.columns([0.72, 1.55, 0.9], gap="large")
 
 with control_column:
-    st.markdown('<div class="control-panel">', unsafe_allow_html=True)
     st.markdown('<div class="control-heading">Library</div>', unsafe_allow_html=True)
     book_source = st.radio("Book source", ["Featured books", "Search Gutenberg"])
     if book_source == "Featured books":
@@ -259,7 +258,6 @@ with control_column:
     st.markdown('<div class="control-heading">Refine</div>', unsafe_allow_html=True)
     extra_raw = st.text_input("Words to exclude (comma-separated)", "said, mr, mrs")
     extra = [word.strip() for word in extra_raw.split(",") if word.strip()]
-    st.markdown('</div>', unsafe_allow_html=True)
 
 with cloud_column:
     try:
@@ -277,12 +275,15 @@ with cloud_column:
     )
     st.image(png, use_container_width=True)
 
-with insights_column:
     st.markdown('<div class="insight-kicker">Book snapshot</div>', unsafe_allow_html=True)
     st.markdown('<div class="insight-heading">What stands out</div>', unsafe_allow_html=True)
-    st.metric("Total words", f"{stats['total_words']:,}")
-    st.metric("Unique words", f"{stats['unique_words']:,}")
-    st.metric("Words shown", f"{max_words:,}")
+    metric_a, metric_b, metric_c = st.columns(3, gap="small")
+    with metric_a:
+        st.metric("Total words", f"{stats['total_words']:,}")
+    with metric_b:
+        st.metric("Unique words", f"{stats['unique_words']:,}")
+    with metric_c:
+        st.metric("Words shown", f"{max_words:,}")
     st.download_button(
         "Download word cloud PNG",
         png,
@@ -291,6 +292,7 @@ with insights_column:
         use_container_width=True,
     )
 
+with insights_column:
     st.markdown('<div class="insight-kicker">Frequency profile</div>', unsafe_allow_html=True)
     st.markdown('<div class="insight-heading">Most frequent words</div>', unsafe_allow_html=True)
     chart_words = [word for word, _ in stats["top_counts"]][::-1]
