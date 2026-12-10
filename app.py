@@ -61,6 +61,9 @@ st.markdown(
     div[data-testid="stMetricValue"] { font-size: 1.45rem; font-weight: 500; line-height: 1.05; }
     .st-key-download-stack { gap: 0.45rem !important; justify-content: flex-start !important; min-height: 0 !important; width: 100% !important; }
     .st-key-download-stack [data-testid="stElementContainer"] { margin: 0 !important; padding: 0 !important; }
+    .st-key-action-row { margin: 0 !important; padding: 0 !important; }
+    .st-key-action-row > [data-testid="stHorizontalBlock"] { column-gap: 0 !important; gap: 0 !important; }
+    .st-key-action-row > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { padding-left: 0 !important; padding-right: 0 !important; }
     div[data-testid="stDownloadButton"] { height: 2.85rem; margin: 0 !important; }
     div[data-testid="stDownloadButton"] button { align-items: center; background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 0.75rem; color: #ffffff !important; display: flex; font-size: 0.8rem !important; font-weight: 600; height: 2.85rem !important; justify-content: center; min-height: 0 !important; overflow: visible !important; padding: 0.35rem !important; text-overflow: clip !important; white-space: nowrap !important; width: 100% !important; }
     div[data-testid="stDownloadButton"] button p, div[data-testid="stDownloadButton"] button span, div[data-testid="stDownloadButton"] button div { background: transparent !important; border: 0 !important; color: #ffffff !important; height: auto !important; max-width: none !important; min-height: 0 !important; overflow: visible !important; text-overflow: clip !important; white-space: nowrap !important; }
@@ -314,33 +317,34 @@ with cloud_column:
     with metric_c:
         st.metric("Words shown", f"{max_words:,}")
 with insights_column:
-    download_column, longest_column = st.columns([1, 1], gap=None)
-    with download_column:
-        with st.container(key="download-stack"):
-            st.download_button(
-                "Download PNG",
-                png,
-                file_name=f"cloud_{book_id}.png",
-                mime="image/png",
-            )
-            csv_buffer = io.StringIO(newline="")
-            csv_writer = csv.writer(csv_buffer)
-            csv_writer.writerow(["rank", "word", "occurrences"])
-            for rank, (word, count) in enumerate(stats["top_counts"], start=1):
-                csv_writer.writerow([rank, word, count])
-            st.download_button(
-                "Download CSV",
-                csv_buffer.getvalue(),
-                file_name=f"word_frequencies_{book_id}.csv",
-                mime="text/csv",
-            )
-    with longest_column:
-        with st.container(key="longest-word-card"):
-            longest_word = stats["longest_word"]
-            st.markdown(
-                f'<div class="insight-callout"><p class="insight-callout-label">Longest word</p><p class="insight-callout-value">{longest_word}</p><p class="insight-callout-meta">{len(longest_word)} letters</p></div>',
-                unsafe_allow_html=True,
-            )
+    with st.container(key="action-row"):
+        download_column, longest_column = st.columns([1, 1], gap=None)
+        with download_column:
+            with st.container(key="download-stack"):
+                st.download_button(
+                    "Download PNG",
+                    png,
+                    file_name=f"cloud_{book_id}.png",
+                    mime="image/png",
+                )
+                csv_buffer = io.StringIO(newline="")
+                csv_writer = csv.writer(csv_buffer)
+                csv_writer.writerow(["rank", "word", "occurrences"])
+                for rank, (word, count) in enumerate(stats["top_counts"], start=1):
+                    csv_writer.writerow([rank, word, count])
+                st.download_button(
+                    "Download CSV",
+                    csv_buffer.getvalue(),
+                    file_name=f"word_frequencies_{book_id}.csv",
+                    mime="text/csv",
+                )
+        with longest_column:
+            with st.container(key="longest-word-card"):
+                longest_word = stats["longest_word"]
+                st.markdown(
+                    f'<div class="insight-callout"><p class="insight-callout-label">Longest word</p><p class="insight-callout-value">{longest_word}</p><p class="insight-callout-meta">{len(longest_word)} letters</p></div>',
+                    unsafe_allow_html=True,
+                )
 
     max_count = max((count for _, count in stats["top_counts"]), default=1)
     for rank, (word, count) in enumerate(stats["top_counts"][:10], start=1):
