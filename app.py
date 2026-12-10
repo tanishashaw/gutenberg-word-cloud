@@ -50,7 +50,7 @@ st.markdown(
     .rank-word { color: var(--ink); font-size: 0.84rem; }
     .rank-number { color: var(--muted); display: inline-block; font-size: 0.64rem; margin-right: 0.55rem; min-width: 1.2rem; }
     .rank-count { color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
-    .insight-callout { align-items: flex-start; background: var(--cream-2); border: 1px solid var(--line); border-top: 1px solid var(--navy); border-radius: 0.6rem; box-sizing: border-box; display: flex; flex-direction: column; height: 13.2rem; justify-content: flex-start; margin: 0; min-height: 0; padding: 1rem 0.85rem 0.8rem; }
+    .insight-callout { align-items: flex-start; background: var(--cream-2); border: 1px solid var(--line); border-top: 1px solid var(--navy); border-radius: 0.6rem; box-sizing: border-box; display: flex; flex-direction: column; height: 6.15rem; justify-content: flex-start; margin: 0; min-height: 0; padding: 0.75rem 0.85rem 0.65rem; }
     .insight-callout-label { color: var(--muted); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.06em; margin: 0 0 0.35rem; text-transform: uppercase; }
     .insight-callout-value { color: var(--navy); font-size: 1.2rem; font-weight: 600; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
     .insight-callout-meta { color: var(--muted); font-size: 0.72rem; margin: 0.22rem 0 0; }
@@ -314,7 +314,7 @@ with cloud_column:
     with metric_c:
         st.metric("Words shown", f"{max_words:,}")
 with insights_column:
-    download_column, longest_column = st.columns([1, 1], gap="small")
+    download_column, longest_column = st.columns([1, 1], gap=None)
     with download_column:
         with st.container(key="download-stack"):
             st.download_button(
