@@ -96,10 +96,7 @@ st.markdown(
     div[data-testid="stSlider"] input[type="range"] { accent-color: var(--navy) !important; color: var(--navy) !important; }
     div[data-testid="stSlider"] [role="slider"] { background: var(--navy) !important; border: 2px solid var(--navy) !important; }
     .st-key-longest-word-card { height: auto !important; min-height: 0 !important; }
-    .st-key-longest-word-card { width: 100% !important; }
     .st-key-longest-word-card [data-testid="stElementContainer"] { margin: 0 !important; padding: 0 !important; }
-    div[data-testid="stHorizontalBlock"]:has(.st-key-download-stack) { column-gap: 0.45rem !important; gap: 0.45rem !important; }
-    div[data-testid="stHorizontalBlock"]:has(.st-key-download-stack) > div[data-testid="stColumn"] { padding-left: 0 !important; padding-right: 0 !important; }
     div[data-testid="stColumn"]:has(.st-key-download-stack) > [data-testid="stVerticalBlock"], div[data-testid="stColumn"]:has(.st-key-longest-word-card) > [data-testid="stVerticalBlock"] { align-items: stretch !important; height: auto !important; justify-content: flex-start !important; min-height: 0 !important; }
     div[data-testid="stRadio"] { margin-bottom: -0.15rem; }
     div[data-testid="stSelectbox"], div[data-testid="stTextInput"], div[data-testid="stSlider"] { margin-bottom: -0.1rem; }
