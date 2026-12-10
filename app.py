@@ -67,7 +67,10 @@ st.markdown(
     div[data-testid="stSelectbox"] [data-baseweb="select"], div[data-testid="stSelectbox"] [data-baseweb="select"] > div, div[data-testid="stSelectbox"] [data-baseweb="select"] > div:first-child, .stSelectbox [data-baseweb="select"] > div:first-child { background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 0.75rem !important; box-shadow: none !important; color: #ffffff !important; outline: none !important; }
     div[data-testid="stSelectbox"] [data-baseweb="select"] *, .stSelectbox [data-baseweb="select"] *, div[data-role="listbox"] *, [role="listbox"] li { background: transparent !important; box-shadow: none !important; color: #ffffff !important; outline: none !important; }
     [role="listbox"] { background: var(--navy) !important; border-color: var(--navy) !important; }
-    div[data-testid="stTextInput"] [data-baseweb="input"], div[data-testid="stTextInput"] input { background: #ffffff !important; border: 1px solid var(--navy) !important; box-shadow: none !important; color: var(--navy) !important; }
+    div[data-testid="stTextInput"] > div { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+    div[data-testid="stTextInput"] [data-baseweb="input"] { background: #ffffff !important; border: 1px solid var(--navy) !important; border-radius: 0.75rem !important; box-shadow: none !important; outline: none !important; }
+    div[data-testid="stTextInput"] [data-baseweb="input"]:focus-within { border-color: var(--navy) !important; box-shadow: none !important; outline: none !important; }
+    div[data-testid="stTextInput"] input { background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--navy) !important; outline: none !important; }
     div[data-testid="stTextInput"] input::placeholder { color: var(--navy) !important; }
     input[type="radio"], input[type="range"] { accent-color: var(--navy) !important; }
     div[data-testid="stRadio"] [data-baseweb="radio"] > div:first-child, div[data-testid="stRadio"] label[data-baseweb="radio"] > div:first-child, div[data-testid="stRadio"] label > div:first-child { background: #ffffff !important; border: 2px solid var(--navy) !important; }
