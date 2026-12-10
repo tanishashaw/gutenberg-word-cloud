@@ -59,10 +59,10 @@ st.markdown(
     div[data-testid="stMetricLabel"] { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
     div[data-testid="stMetricLabel"] p, div[data-testid="stMetricValue"] div { color: var(--navy) !important; }
     div[data-testid="stMetricValue"] { font-size: 1.45rem; font-weight: 500; line-height: 1.05; }
-    .st-key-download-stack { gap: 0.45rem !important; justify-content: flex-start !important; min-height: 0 !important; }
+    .st-key-download-stack { gap: 0.45rem !important; justify-content: flex-start !important; min-height: 0 !important; width: 100% !important; }
     .st-key-download-stack [data-testid="stElementContainer"] { margin: 0 !important; padding: 0 !important; }
-    div[data-testid="stDownloadButton"] { height: 6.15rem; margin: 0 !important; }
-    div[data-testid="stDownloadButton"] button { align-items: center; background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 0.75rem; color: #ffffff !important; display: flex; font-size: 0.8rem !important; font-weight: 600; height: 6.15rem !important; justify-content: center; min-height: 0 !important; overflow: visible !important; padding: 0.5rem 0.35rem !important; text-overflow: clip !important; white-space: nowrap !important; width: 100% !important; }
+    div[data-testid="stDownloadButton"] { height: 2.85rem; margin: 0 !important; }
+    div[data-testid="stDownloadButton"] button { align-items: center; background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 0.75rem; color: #ffffff !important; display: flex; font-size: 0.8rem !important; font-weight: 600; height: 2.85rem !important; justify-content: center; min-height: 0 !important; overflow: visible !important; padding: 0.35rem !important; text-overflow: clip !important; white-space: nowrap !important; width: 100% !important; }
     div[data-testid="stDownloadButton"] button p, div[data-testid="stDownloadButton"] button span, div[data-testid="stDownloadButton"] button div { background: transparent !important; border: 0 !important; color: #ffffff !important; height: auto !important; max-width: none !important; min-height: 0 !important; overflow: visible !important; text-overflow: clip !important; white-space: nowrap !important; }
     div[data-testid="stSelectbox"] > div { background: transparent !important; border: 0 !important; box-shadow: none !important; }
     div[data-testid="stSelectbox"] [data-baseweb="select"], div[data-testid="stSelectbox"] [data-baseweb="select"] > div, div[data-testid="stSelectbox"] [data-baseweb="select"] > div:first-child, .stSelectbox [data-baseweb="select"] > div:first-child { background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 0.75rem !important; box-shadow: none !important; color: #ffffff !important; outline: none !important; }
@@ -96,7 +96,10 @@ st.markdown(
     div[data-testid="stSlider"] input[type="range"] { accent-color: var(--navy) !important; color: var(--navy) !important; }
     div[data-testid="stSlider"] [role="slider"] { background: var(--navy) !important; border: 2px solid var(--navy) !important; }
     .st-key-longest-word-card { height: auto !important; min-height: 0 !important; }
+    .st-key-longest-word-card { width: 100% !important; }
     .st-key-longest-word-card [data-testid="stElementContainer"] { margin: 0 !important; padding: 0 !important; }
+    div[data-testid="stHorizontalBlock"]:has(.st-key-download-stack) { column-gap: 0.45rem !important; gap: 0.45rem !important; }
+    div[data-testid="stHorizontalBlock"]:has(.st-key-download-stack) > div[data-testid="stColumn"] { padding-left: 0 !important; padding-right: 0 !important; }
     div[data-testid="stColumn"]:has(.st-key-download-stack) > [data-testid="stVerticalBlock"], div[data-testid="stColumn"]:has(.st-key-longest-word-card) > [data-testid="stVerticalBlock"] { align-items: stretch !important; height: auto !important; justify-content: flex-start !important; min-height: 0 !important; }
     div[data-testid="stRadio"] { margin-bottom: -0.15rem; }
     div[data-testid="stSelectbox"], div[data-testid="stTextInput"], div[data-testid="stSlider"] { margin-bottom: -0.1rem; }
