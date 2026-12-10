@@ -49,7 +49,7 @@ st.markdown(
     .rank-word { color: var(--ink); font-size: 0.84rem; }
     .rank-number { color: var(--muted); display: inline-block; font-size: 0.64rem; margin-right: 0.55rem; min-width: 1.2rem; }
     .rank-count { color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
-    .insight-callout { align-items: flex-start; background: var(--cream-2); border: 1px solid var(--line); border-top: 3px solid var(--navy); border-radius: 0.75rem; box-sizing: border-box; display: flex; flex-direction: column; height: 7.4rem; justify-content: center; margin: 0; min-height: 0; padding: 0.65rem 0.75rem 0.7rem; }
+    .insight-callout { align-items: flex-start; background: var(--cream-2); border: 1px solid var(--line); border-top: 3px solid var(--navy); border-radius: 0.75rem; box-sizing: border-box; display: flex; flex-direction: column; height: 15.8rem; justify-content: center; margin: 0; min-height: 0; padding: 0.65rem 0.75rem 0.7rem; }
     .insight-callout-label { color: var(--muted); font-size: 0.62rem; margin: 0 0 0.25rem; }
     .insight-callout-value { color: var(--navy); font-size: 1.08rem; font-weight: 700; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
     .insight-callout-meta { color: var(--muted); font-size: 0.7rem; margin: 0.18rem 0 0; }
@@ -58,7 +58,7 @@ st.markdown(
     div[data-testid="stMetricLabel"] { font-size: 0.62rem; }
     div[data-testid="stMetricLabel"] p, div[data-testid="stMetricValue"] div { color: var(--navy) !important; }
     div[data-testid="stMetricValue"] { font-size: 1.05rem; }
-    div[data-testid="stDownloadButton"] { height: 7.4rem; }
+    div[data-testid="stDownloadButton"] { height: 7.4rem; margin-bottom: 0.4rem; }
     div[data-testid="stDownloadButton"] button { align-items: center; background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 0.75rem; color: #ffffff !important; display: flex; font-size: 0.8rem !important; font-weight: 700; height: 7.4rem !important; justify-content: center; min-height: 0 !important; overflow: visible !important; padding: 0.5rem 0.35rem !important; text-overflow: clip !important; white-space: nowrap !important; width: 100% !important; }
     div[data-testid="stDownloadButton"] button p, div[data-testid="stDownloadButton"] button span, div[data-testid="stDownloadButton"] button div { background: transparent !important; border: 0 !important; color: #ffffff !important; height: auto !important; max-width: none !important; min-height: 0 !important; overflow: visible !important; text-overflow: clip !important; white-space: nowrap !important; }
     div[data-testid="stSelectbox"] [data-baseweb="select"], div[data-testid="stSelectbox"] [data-baseweb="select"] > div, div[data-testid="stSelectbox"] [data-baseweb="select"] > div:first-child, .stSelectbox [data-baseweb="select"] > div:first-child { background: var(--navy) !important; border: 1px solid var(--navy) !important; box-shadow: none !important; color: #ffffff !important; }
@@ -76,12 +76,12 @@ st.markdown(
     div[data-testid="stSlider"] [data-baseweb="slider"] > div > div > div, div[data-testid="stSlider"] [data-baseweb="slider"] [style*="background"], div.stSlider > div[data-baseweb="slider"] > div > div > div[role="slider"] { background: var(--navy) !important; background-color: var(--navy) !important; background-image: none !important; }
     div[data-testid="stSlider"] div[role="slider"] { background: var(--navy) !important; border-color: var(--navy) !important; box-shadow: 0 0 0 1px var(--navy) !important; }
     /* Keep Streamlit's generated BaseWeb states on the same blue token. */
-    div[data-testid="stRadio"] [data-baseweb="radio"], div[data-testid="stRadio"] [role="radio"] { color: var(--navy) !important; }
+    div[data-testid="stRadio"] [data-baseweb="radio"], div[data-testid="stRadio"] [role="radio"], div[data-testid="stRadio"] button[role="radio"] { color: var(--navy) !important; accent-color: var(--navy) !important; }
     div[data-testid="stRadio"] [data-baseweb="radio"] > div:first-child, div[data-testid="stRadio"] [role="radio"] > div:first-child { background: #ffffff !important; border: 2px solid var(--navy) !important; }
     div[data-testid="stRadio"] [data-baseweb="radio"] > div:first-child > div, div[data-testid="stRadio"] [role="radio"] > div:first-child > div { background: transparent !important; }
-    div[data-testid="stRadio"] [data-baseweb="radio"]:has(input:checked) > div:first-child, div[data-testid="stRadio"] [role="radio"][aria-checked="true"] > div:first-child, div[data-testid="stRadio"] label input:checked + div { background: var(--navy) !important; background-color: var(--navy) !important; border-color: var(--navy) !important; }
+    div[data-testid="stRadio"] [data-baseweb="radio"]:has(input:checked) > div:first-child, div[data-testid="stRadio"] [role="radio"][aria-checked="true"] > div:first-child, div[data-testid="stRadio"] button[role="radio"][aria-checked="true"], div[data-testid="stRadio"] label input:checked + div { background: var(--navy) !important; background-color: var(--navy) !important; border-color: var(--navy) !important; }
     div[data-testid="stRadio"] [data-baseweb="radio"]:has(input:checked) > div:first-child > div, div[data-testid="stRadio"] [role="radio"][aria-checked="true"] > div:first-child > div { background: #ffffff !important; }
-    div[data-testid="stSelectbox"] [data-baseweb="select"], div[data-testid="stSelectbox"] [data-baseweb="select"] > div, div[data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"] { background: var(--navy) !important; border-color: var(--navy) !important; color: #ffffff !important; }
+    div[data-testid="stSelectbox"] [data-baseweb="select"], div[data-testid="stSelectbox"] [data-baseweb="select"] > div, div[data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"], div[data-testid="stSelectbox"] > div, div[data-testid="stSelectbox"] [role="combobox"] { background: var(--navy) !important; border-color: var(--navy) !important; color: #ffffff !important; }
     div[data-testid="stSelectbox"] [data-baseweb="select"] svg { fill: #ffffff !important; color: #ffffff !important; }
     div[data-baseweb="popover"], div[data-baseweb="popover"] > div, div[data-baseweb="popover"] ul, div[data-baseweb="popover"] li, [role="listbox"], [role="option"] { background: var(--navy) !important; border-color: var(--navy) !important; color: #ffffff !important; }
     [role="option"][aria-selected="true"], [role="option"]:hover { background: var(--navy-2) !important; color: #ffffff !important; }
@@ -304,8 +304,8 @@ with cloud_column:
     with metric_c:
         st.metric("Words shown", f"{max_words:,}")
 with insights_column:
-    png_download_column, csv_download_column, longest_column = st.columns([1, 1, 1], gap="small")
-    with png_download_column:
+    download_column, longest_column = st.columns([1, 1], gap="small")
+    with download_column:
         st.download_button(
             "Download PNG",
             png,
@@ -317,13 +317,12 @@ with insights_column:
     csv_writer.writerow(["rank", "word", "occurrences"])
     for rank, (word, count) in enumerate(stats["top_counts"], start=1):
         csv_writer.writerow([rank, word, count])
-    with csv_download_column:
-        st.download_button(
-            "Download CSV",
-            csv_buffer.getvalue(),
-            file_name=f"word_frequencies_{book_id}.csv",
-            mime="text/csv",
-        )
+    st.download_button(
+        "Download CSV",
+        csv_buffer.getvalue(),
+        file_name=f"word_frequencies_{book_id}.csv",
+        mime="text/csv",
+    )
     with longest_column:
         longest_word = stats["longest_word"]
         st.markdown(
