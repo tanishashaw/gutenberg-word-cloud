@@ -1,4 +1,5 @@
 import io
+import csv
 import re
 from collections import Counter
 
@@ -58,33 +59,34 @@ st.markdown(
     div[data-testid="stMetricLabel"] p, div[data-testid="stMetricValue"] div { color: var(--navy) !important; }
     div[data-testid="stMetricValue"] { font-size: 1.05rem; }
     div[data-testid="stDownloadButton"] { height: 7.4rem; }
-    div[data-testid="stDownloadButton"] button { align-items: center; background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 0.75rem; color: #ffffff !important; display: flex; font-size: 0.95rem !important; font-weight: 700; height: 7.4rem !important; justify-content: center; min-height: 0 !important; overflow: visible !important; padding: 0.7rem 0.75rem !important; text-overflow: clip !important; white-space: nowrap !important; width: 100% !important; }
+    div[data-testid="stDownloadButton"] button { align-items: center; background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 0.75rem; color: #ffffff !important; display: flex; font-size: 0.8rem !important; font-weight: 700; height: 7.4rem !important; justify-content: center; min-height: 0 !important; overflow: visible !important; padding: 0.5rem 0.35rem !important; text-overflow: clip !important; white-space: nowrap !important; width: 100% !important; }
     div[data-testid="stDownloadButton"] button p, div[data-testid="stDownloadButton"] button span, div[data-testid="stDownloadButton"] button div { background: transparent !important; border: 0 !important; color: #ffffff !important; height: auto !important; max-width: none !important; min-height: 0 !important; overflow: visible !important; text-overflow: clip !important; white-space: nowrap !important; }
     div[data-testid="stSelectbox"] [data-baseweb="select"], div[data-testid="stSelectbox"] [data-baseweb="select"] > div, div[data-testid="stSelectbox"] [data-baseweb="select"] > div:first-child, .stSelectbox [data-baseweb="select"] > div:first-child { background: var(--navy) !important; border: 1px solid var(--navy) !important; box-shadow: none !important; color: #ffffff !important; }
     div[data-testid="stSelectbox"] [data-baseweb="select"] *, .stSelectbox [data-baseweb="select"] *, div[data-role="listbox"] *, [role="listbox"] li { background: transparent !important; color: #ffffff !important; }
     [role="listbox"] { background: var(--navy) !important; border-color: var(--navy) !important; }
     div[data-testid="stTextInput"] [data-baseweb="input"], div[data-testid="stTextInput"] input { background: #ffffff !important; border: 1px solid var(--navy) !important; box-shadow: none !important; color: var(--navy) !important; }
     div[data-testid="stTextInput"] input::placeholder { color: var(--navy) !important; }
+    input[type="radio"], input[type="range"] { accent-color: var(--navy) !important; }
     div[data-testid="stRadio"] [data-baseweb="radio"] > div:first-child, div[data-testid="stRadio"] label[data-baseweb="radio"] > div:first-child, div[data-testid="stRadio"] label > div:first-child { background: #ffffff !important; border: 2px solid var(--navy) !important; }
-    div[data-testid="stRadio"] [data-baseweb="radio"][aria-checked="true"] > div:first-child, div[data-testid="stRadio"] [data-baseweb="radio"][data-checked="true"] > div:first-child, div[data-testid="stRadio"] label[data-baseweb="radio"][aria-checked="true"] > div:first-child, div[data-testid="stRadio"] label[aria-checked="true"] > div:first-child, div[data-testid="stRadio"] label:has(input:checked) > div:first-child { background: var(--navy) !important; border-color: var(--navy) !important; }
+    div[data-testid="stRadio"] [data-baseweb="radio"][aria-checked="true"] > div:first-child, div[data-testid="stRadio"] [data-baseweb="radio"][data-checked="true"] > div:first-child, div[data-testid="stRadio"] label[data-baseweb="radio"][aria-checked="true"] > div:first-child, div[data-testid="stRadio"] label[aria-checked="true"] > div:first-child, div[data-testid="stRadio"] label:has(input:checked) > div:first-child, div[data-testid="stRadio"] label input:checked + div { background: var(--navy) !important; background-color: var(--navy) !important; border-color: var(--navy) !important; }
     div[data-testid="stRadio"] [role="radiogroup"] { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 0.9rem !important; white-space: nowrap; }
     div[data-testid="stRadio"] [role="radiogroup"] > label { flex: 0 0 auto !important; width: auto !important; }
-    div[data-testid="stSlider"] [data-baseweb="slider"] { accent-color: var(--navy) !important; }
+    div[data-testid="stSlider"] [data-baseweb="slider"], div[data-testid="stSlider"] [data-baseweb="slider"] * { accent-color: var(--navy) !important; }
     div[data-testid="stSlider"] [data-baseweb="slider"] > div, div[data-testid="stSlider"] [data-baseweb="slider"] > div > div, div.stSlider > div[data-baseweb="slider"] > div[data-testid="stTickBar"] > div { background: var(--navy) !important; }
-    div[data-testid="stSlider"] [data-baseweb="slider"] > div > div > div, div[data-testid="stSlider"] [data-baseweb="slider"] [style*="background"], div.stSlider > div[data-baseweb="slider"] > div > div > div[role="slider"] { background: var(--navy) !important; }
+    div[data-testid="stSlider"] [data-baseweb="slider"] > div > div > div, div[data-testid="stSlider"] [data-baseweb="slider"] [style*="background"], div.stSlider > div[data-baseweb="slider"] > div > div > div[role="slider"] { background: var(--navy) !important; background-color: var(--navy) !important; background-image: none !important; }
     div[data-testid="stSlider"] div[role="slider"] { background: var(--navy) !important; border-color: var(--navy) !important; box-shadow: 0 0 0 1px var(--navy) !important; }
     /* Keep Streamlit's generated BaseWeb states on the same blue token. */
     div[data-testid="stRadio"] [data-baseweb="radio"], div[data-testid="stRadio"] [role="radio"] { color: var(--navy) !important; }
     div[data-testid="stRadio"] [data-baseweb="radio"] > div:first-child, div[data-testid="stRadio"] [role="radio"] > div:first-child { background: #ffffff !important; border: 2px solid var(--navy) !important; }
     div[data-testid="stRadio"] [data-baseweb="radio"] > div:first-child > div, div[data-testid="stRadio"] [role="radio"] > div:first-child > div { background: transparent !important; }
-    div[data-testid="stRadio"] [data-baseweb="radio"]:has(input:checked) > div:first-child, div[data-testid="stRadio"] [role="radio"][aria-checked="true"] > div:first-child { background: var(--navy) !important; border-color: var(--navy) !important; }
+    div[data-testid="stRadio"] [data-baseweb="radio"]:has(input:checked) > div:first-child, div[data-testid="stRadio"] [role="radio"][aria-checked="true"] > div:first-child, div[data-testid="stRadio"] label input:checked + div { background: var(--navy) !important; background-color: var(--navy) !important; border-color: var(--navy) !important; }
     div[data-testid="stRadio"] [data-baseweb="radio"]:has(input:checked) > div:first-child > div, div[data-testid="stRadio"] [role="radio"][aria-checked="true"] > div:first-child > div { background: #ffffff !important; }
     div[data-testid="stSelectbox"] [data-baseweb="select"], div[data-testid="stSelectbox"] [data-baseweb="select"] > div, div[data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"] { background: var(--navy) !important; border-color: var(--navy) !important; color: #ffffff !important; }
     div[data-testid="stSelectbox"] [data-baseweb="select"] svg { fill: #ffffff !important; color: #ffffff !important; }
     div[data-baseweb="popover"], div[data-baseweb="popover"] > div, div[data-baseweb="popover"] ul, div[data-baseweb="popover"] li, [role="listbox"], [role="option"] { background: var(--navy) !important; border-color: var(--navy) !important; color: #ffffff !important; }
     [role="option"][aria-selected="true"], [role="option"]:hover { background: var(--navy-2) !important; color: #ffffff !important; }
-    div[data-testid="stSlider"] [data-baseweb="slider"] > div > div, div[data-testid="stSlider"] [data-baseweb="slider"] > div > div > div { background: var(--navy) !important; }
-    div[data-testid="stSlider"] input[type="range"] { accent-color: var(--navy) !important; }
+    div[data-testid="stSlider"] [data-baseweb="slider"] > div > div, div[data-testid="stSlider"] [data-baseweb="slider"] > div > div > div, div[data-testid="stSlider"] [data-baseweb="slider"] [style*="background"] { background: var(--navy) !important; background-color: var(--navy) !important; background-image: none !important; }
+    div[data-testid="stSlider"] input[type="range"] { accent-color: var(--navy) !important; color: var(--navy) !important; }
     div[data-testid="stSlider"] [role="slider"] { background: var(--navy) !important; border: 2px solid var(--navy) !important; }
     div[data-testid="stRadio"] { margin-bottom: -0.15rem; }
     div[data-testid="stSelectbox"], div[data-testid="stTextInput"], div[data-testid="stSlider"] { margin-bottom: -0.1rem; }
@@ -302,13 +304,25 @@ with cloud_column:
     with metric_c:
         st.metric("Words shown", f"{max_words:,}")
 with insights_column:
-    download_column, longest_column = st.columns([1, 1], gap="small")
-    with download_column:
+    png_download_column, csv_download_column, longest_column = st.columns([1, 1, 1], gap="small")
+    with png_download_column:
         st.download_button(
             "Download PNG",
             png,
             file_name=f"cloud_{book_id}.png",
             mime="image/png",
+        )
+    csv_buffer = io.StringIO(newline="")
+    csv_writer = csv.writer(csv_buffer)
+    csv_writer.writerow(["rank", "word", "occurrences"])
+    for rank, (word, count) in enumerate(stats["top_counts"], start=1):
+        csv_writer.writerow([rank, word, count])
+    with csv_download_column:
+        st.download_button(
+            "Download CSV",
+            csv_buffer.getvalue(),
+            file_name=f"word_frequencies_{book_id}.csv",
+            mime="text/csv",
         )
     with longest_column:
         longest_word = stats["longest_word"]
