@@ -14,7 +14,6 @@ st.set_page_config(page_title="Gutenberg Word Clouds", layout="wide")
 st.markdown(
     """
     <style>
-    :root { --navy: #1c39bb; --navy-2: #1c39bb; --cream: #ffffff; --cream-2: #f6f8ff; --line: #d5dcf8; --ink: #1c39bb; --muted: #5a69a2; --accent: #1c39bb; }
     @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap');
     :root { --navy: #1c39bb; --navy-2: #1c39bb; --cream: #ffffff; --cream-2: #f6f8ff; --line: #cbd5f5; --ink: #1c39bb; --muted: #1c39bb; --accent: #1c39bb; --font-ui: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
@@ -27,7 +26,6 @@ st.markdown(
     .control-panel { background: var(--cream-2); border: 1px solid var(--line); border-radius: 1rem; box-sizing: border-box; padding: 0.85rem 1rem 0.7rem; margin: 0.1rem 0 0.35rem; }
     .control-panel label, .control-panel p, .control-panel div { color: var(--ink) !important; }
     h1, h2, h3, p, label, [data-testid="stMarkdownContainer"] { color: var(--ink) !important; }
-    body, .stApp { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     html, body, .stApp, .stApp *, button, input, select, textarea { font-family: var(--font-ui) !important; }
     div[data-testid="stRadio"] label, div[data-testid="stSelectbox"] label, div[data-testid="stTextInput"] label, div[data-testid="stSlider"] label { color: var(--muted) !important; font-size: 0.76rem !important; }
     .sidebar-eyebrow, .hero-eyebrow, .cloud-eyebrow {
@@ -39,10 +37,8 @@ st.markdown(
     }
     .sidebar-copy { color: var(--muted); font-size: 0.8rem; line-height: 1.4; margin: 0 0 1rem; }
     .hero { padding: 0.15rem 0 0.7rem; margin: 0 0 0.7rem; }
-    .hero h1 { color: var(--navy) !important; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: clamp(3.2rem, 5.2vw, 5.3rem); font-weight: 500; letter-spacing: -0.075em; line-height: 0.92; margin: 0; max-width: none; }
     .hero h1 { color: var(--navy) !important; font-family: var(--font-ui) !important; font-size: clamp(3.2rem, 5.2vw, 5.3rem); font-weight: 500; letter-spacing: -0.075em; line-height: 0.92; margin: 0; max-width: none; }
     .book-header { align-items: end; display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.35rem; padding: 0.2rem 0 0.35rem; }
-    .book-title { color: var(--navy) !important; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: clamp(1.15rem, 1.8vw, 1.55rem); font-weight: 700; letter-spacing: -0.035em; margin: 0; }
     .book-title { color: var(--navy) !important; font-family: var(--font-ui) !important; font-size: clamp(1.15rem, 1.8vw, 1.55rem); font-weight: 700; letter-spacing: -0.035em; margin: 0; }
     .book-id { background: transparent; border: 0; border-radius: 0; color: var(--navy) !important; font-size: 0.68rem; padding: 0 0 0.15rem; white-space: nowrap; }
     div[data-testid="stImage"] { background: transparent !important; border: 0 !important; border-radius: 0; box-shadow: none; margin: 0.3rem 0 0; padding: 0 !important; }
@@ -61,30 +57,20 @@ st.markdown(
     div[data-testid="stMetricLabel"] { font-size: 0.62rem; }
     div[data-testid="stMetricLabel"] p, div[data-testid="stMetricValue"] div { color: var(--navy) !important; }
     div[data-testid="stMetricValue"] { font-size: 1.05rem; }
-    div[data-testid="stDownloadButton"] button,
-    div[data-testid="stDownloadButton"] button p,
-    div[data-testid="stDownloadButton"] button span,
-    div[data-testid="stDownloadButton"] button div { align-items: center; background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 0.75rem; color: #ffffff !important; display: flex; font-weight: 700; height: 100%; justify-content: center; min-height: 7.4rem; }
-    div[data-testid="stSelectbox"] [data-baseweb="select"], div[data-testid="stSelectbox"] [data-baseweb="select"] > div, div[data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"], div[data-testid="stTextInput"] [data-baseweb="input"], div[data-testid="stTextInput"] input { background: #ffffff !important; border: 1px solid var(--line) !important; box-shadow: none !important; color: var(--ink) !important; }
-    div[data-testid="stSelectbox"] [data-baseweb="select"] *, div[data-testid="stSelectbox"] [data-baseweb="select"] span, div[data-testid="stTextInput"] input::placeholder { color: var(--ink) !important; }
-    div[data-testid="stTextInput"] input { color: var(--ink) !important; }
-    div[data-testid="stRadio"] [data-baseweb="radio"] > div:first-child, div[data-testid="stRadio"] label > div:first-child { background: #ffffff !important; border-color: var(--navy) !important; }
-    div[data-testid="stRadio"] [data-baseweb="radio"][aria-checked="true"] > div:first-child, div[data-testid="stRadio"] [data-baseweb="radio"][data-checked="true"] > div:first-child, div[data-testid="stRadio"] label[aria-checked="true"] > div:first-child { background: var(--navy) !important; border-color: var(--navy) !important; }
-    div[data-testid="stDownloadButton"] button { align-items: center; background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 0.55rem; color: #ffffff !important; display: flex; font-weight: 700; height: auto !important; justify-content: center; min-height: 3rem; padding: 0.7rem 1rem !important; }
+    div[data-testid="stDownloadButton"] button { align-items: center; background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 0.55rem; color: #ffffff !important; display: flex; font-weight: 700; height: auto !important; justify-content: center; min-height: 3rem; padding: 0.7rem 1rem !important; width: 100% !important; }
     div[data-testid="stDownloadButton"] button p, div[data-testid="stDownloadButton"] button span, div[data-testid="stDownloadButton"] button div { background: transparent !important; border: 0 !important; color: #ffffff !important; height: auto !important; min-height: 0 !important; }
-    div[data-testid="stSelectbox"] [data-baseweb="select"], div[data-testid="stSelectbox"] [data-baseweb="select"] > div, div[data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"] { background: var(--navy) !important; border: 1px solid var(--navy) !important; box-shadow: none !important; color: #ffffff !important; }
-    div[data-testid="stSelectbox"] [data-baseweb="select"] *, div[data-testid="stSelectbox"] [data-baseweb="select"] span { background: transparent !important; color: #ffffff !important; }
+    div[data-testid="stSelectbox"] [data-baseweb="select"], div[data-testid="stSelectbox"] [data-baseweb="select"] > div, div[data-testid="stSelectbox"] [data-baseweb="select"] > div:first-child, .stSelectbox [data-baseweb="select"] > div:first-child { background: var(--navy) !important; border: 1px solid var(--navy) !important; box-shadow: none !important; color: #ffffff !important; }
+    div[data-testid="stSelectbox"] [data-baseweb="select"] *, .stSelectbox [data-baseweb="select"] *, div[data-role="listbox"] *, [role="listbox"] li { background: transparent !important; color: #ffffff !important; }
+    [role="listbox"] { background: var(--navy) !important; border-color: var(--navy) !important; }
     div[data-testid="stTextInput"] [data-baseweb="input"], div[data-testid="stTextInput"] input { background: #ffffff !important; border: 1px solid var(--navy) !important; box-shadow: none !important; color: var(--navy) !important; }
     div[data-testid="stTextInput"] input::placeholder { color: var(--navy) !important; }
-    div[data-testid="stRadio"] [data-baseweb="radio"] > div:first-child, div[data-testid="stRadio"] label > div:first-child { background: #ffffff !important; border: 2px solid var(--navy) !important; }
-    div[data-testid="stRadio"] [data-baseweb="radio"][aria-checked="true"] > div:first-child, div[data-testid="stRadio"] [data-baseweb="radio"][data-checked="true"] > div:first-child, div[data-testid="stRadio"] label[aria-checked="true"] > div:first-child, div[data-testid="stRadio"] label:has(input:checked) > div:first-child { background: var(--navy) !important; border-color: var(--navy) !important; }
+    div[data-testid="stRadio"] [data-baseweb="radio"] > div:first-child, div[data-testid="stRadio"] label[data-baseweb="radio"] > div:first-child, div[data-testid="stRadio"] label > div:first-child { background: #ffffff !important; border: 2px solid var(--navy) !important; }
+    div[data-testid="stRadio"] [data-baseweb="radio"][aria-checked="true"] > div:first-child, div[data-testid="stRadio"] [data-baseweb="radio"][data-checked="true"] > div:first-child, div[data-testid="stRadio"] label[data-baseweb="radio"][aria-checked="true"] > div:first-child, div[data-testid="stRadio"] label[aria-checked="true"] > div:first-child, div[data-testid="stRadio"] label:has(input:checked) > div:first-child { background: var(--navy) !important; border-color: var(--navy) !important; }
     div[data-testid="stRadio"] [role="radiogroup"] { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 0.9rem !important; white-space: nowrap; }
     div[data-testid="stRadio"] [role="radiogroup"] > label { flex: 0 0 auto !important; width: auto !important; }
-    div[data-testid="stSlider"] [data-baseweb="slider"] > div > div { background: var(--line) !important; }
-    div[data-testid="stSlider"] [data-baseweb="slider"] > div > div > div { background: var(--navy) !important; }
     div[data-testid="stSlider"] [data-baseweb="slider"] { accent-color: var(--navy) !important; }
-    div[data-testid="stSlider"] [data-baseweb="slider"] > div, div[data-testid="stSlider"] [data-baseweb="slider"] > div > div { background: var(--line) !important; }
-    div[data-testid="stSlider"] [data-baseweb="slider"] > div > div > div, div[data-testid="stSlider"] [data-baseweb="slider"] [style*="background"] { background: var(--navy) !important; }
+    div[data-testid="stSlider"] [data-baseweb="slider"] > div, div[data-testid="stSlider"] [data-baseweb="slider"] > div > div, div.stSlider > div[data-baseweb="slider"] > div[data-testid="stTickBar"] > div { background: var(--navy) !important; }
+    div[data-testid="stSlider"] [data-baseweb="slider"] > div > div > div, div[data-testid="stSlider"] [data-baseweb="slider"] [style*="background"], div.stSlider > div[data-baseweb="slider"] > div > div > div[role="slider"] { background: var(--navy) !important; }
     div[data-testid="stSlider"] div[role="slider"] { background: var(--navy) !important; border-color: var(--navy) !important; box-shadow: 0 0 0 1px var(--navy) !important; }
     div[data-testid="stRadio"] { margin-bottom: -0.15rem; }
     div[data-testid="stSelectbox"], div[data-testid="stTextInput"], div[data-testid="stSlider"] { margin-bottom: -0.1rem; }
@@ -292,7 +278,7 @@ with cloud_column:
         f'<div class="book-header"><p class="book-title">{title}</p><span class="book-id">Gutenberg {book_id}</span></div>',
         unsafe_allow_html=True,
     )
-    st.image(png, use_container_width=True)
+    st.image(png)
 
     metric_a, metric_b, metric_c = st.columns(3, gap="small")
     with metric_a:
@@ -305,12 +291,10 @@ with insights_column:
     download_column, longest_column = st.columns([1, 1], gap="small")
     with download_column:
         st.download_button(
-            "Download PNG",
             "Download word cloud PNG",
             png,
             file_name=f"cloud_{book_id}.png",
             mime="image/png",
-            use_container_width=True,
         )
     with longest_column:
         longest_word = stats["longest_word"]
@@ -342,4 +326,4 @@ with insights_column:
     axis.spines["left"].set_color("#d5dcf8")
     axis.spines["bottom"].set_color("#d5dcf8")
     figure.tight_layout(pad=0.6)
-    st.pyplot(figure, use_container_width=True)
+    st.pyplot(figure)
