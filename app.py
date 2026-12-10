@@ -49,7 +49,7 @@ st.markdown(
     .rank-word { color: var(--ink); font-size: 0.84rem; }
     .rank-number { color: var(--muted); display: inline-block; font-size: 0.64rem; margin-right: 0.55rem; min-width: 1.2rem; }
     .rank-count { color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
-    .insight-callout { align-items: flex-start; background: var(--cream-2); border: 1px solid var(--line); border-top: 3px solid var(--navy); border-radius: 0.75rem; box-sizing: border-box; display: flex; flex-direction: column; height: 15.8rem; justify-content: center; margin: 0; min-height: 0; padding: 0.65rem 0.75rem 0.7rem; }
+    .insight-callout { align-items: flex-start; background: var(--cream-2); border: 1px solid var(--line); border-top: 3px solid var(--navy); border-radius: 0.75rem; box-sizing: border-box; display: flex; flex-direction: column; height: 13.2rem; justify-content: flex-start; margin: 0; min-height: 0; padding: 1rem 0.85rem 0.8rem; }
     .insight-callout-label { color: var(--muted); font-size: 0.62rem; margin: 0 0 0.25rem; }
     .insight-callout-value { color: var(--navy); font-size: 1.08rem; font-weight: 700; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
     .insight-callout-meta { color: var(--muted); font-size: 0.7rem; margin: 0.18rem 0 0; }
@@ -58,8 +58,10 @@ st.markdown(
     div[data-testid="stMetricLabel"] { font-size: 0.62rem; }
     div[data-testid="stMetricLabel"] p, div[data-testid="stMetricValue"] div { color: var(--navy) !important; }
     div[data-testid="stMetricValue"] { font-size: 1.05rem; }
-    div[data-testid="stDownloadButton"] { height: 7.4rem; margin-bottom: 0.4rem; }
-    div[data-testid="stDownloadButton"] button { align-items: center; background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 0.75rem; color: #ffffff !important; display: flex; font-size: 0.8rem !important; font-weight: 700; height: 7.4rem !important; justify-content: center; min-height: 0 !important; overflow: visible !important; padding: 0.5rem 0.35rem !important; text-overflow: clip !important; white-space: nowrap !important; width: 100% !important; }
+    .st-key-download-stack { gap: 0.45rem !important; justify-content: flex-start !important; min-height: 0 !important; }
+    .st-key-download-stack [data-testid="stElementContainer"] { margin: 0 !important; padding: 0 !important; }
+    div[data-testid="stDownloadButton"] { height: 6.15rem; margin: 0 !important; }
+    div[data-testid="stDownloadButton"] button { align-items: center; background: var(--navy) !important; border: 1px solid var(--navy) !important; border-radius: 0.75rem; color: #ffffff !important; display: flex; font-size: 0.8rem !important; font-weight: 700; height: 6.15rem !important; justify-content: center; min-height: 0 !important; overflow: visible !important; padding: 0.5rem 0.35rem !important; text-overflow: clip !important; white-space: nowrap !important; width: 100% !important; }
     div[data-testid="stDownloadButton"] button p, div[data-testid="stDownloadButton"] button span, div[data-testid="stDownloadButton"] button div { background: transparent !important; border: 0 !important; color: #ffffff !important; height: auto !important; max-width: none !important; min-height: 0 !important; overflow: visible !important; text-overflow: clip !important; white-space: nowrap !important; }
     div[data-testid="stSelectbox"] [data-baseweb="select"], div[data-testid="stSelectbox"] [data-baseweb="select"] > div, div[data-testid="stSelectbox"] [data-baseweb="select"] > div:first-child, .stSelectbox [data-baseweb="select"] > div:first-child { background: var(--navy) !important; border: 1px solid var(--navy) !important; box-shadow: none !important; color: #ffffff !important; }
     div[data-testid="stSelectbox"] [data-baseweb="select"] *, .stSelectbox [data-baseweb="select"] *, div[data-role="listbox"] *, [role="listbox"] li { background: transparent !important; color: #ffffff !important; }
@@ -88,6 +90,9 @@ st.markdown(
     div[data-testid="stSlider"] [data-baseweb="slider"] > div > div, div[data-testid="stSlider"] [data-baseweb="slider"] > div > div > div, div[data-testid="stSlider"] [data-baseweb="slider"] [style*="background"] { background: var(--navy) !important; background-color: var(--navy) !important; background-image: none !important; }
     div[data-testid="stSlider"] input[type="range"] { accent-color: var(--navy) !important; color: var(--navy) !important; }
     div[data-testid="stSlider"] [role="slider"] { background: var(--navy) !important; border: 2px solid var(--navy) !important; }
+    .st-key-longest-word-card { height: auto !important; min-height: 0 !important; }
+    .st-key-longest-word-card [data-testid="stElementContainer"] { margin: 0 !important; padding: 0 !important; }
+    div[data-testid="stColumn"]:has(.st-key-download-stack) > [data-testid="stVerticalBlock"], div[data-testid="stColumn"]:has(.st-key-longest-word-card) > [data-testid="stVerticalBlock"] { align-items: stretch !important; height: auto !important; justify-content: flex-start !important; min-height: 0 !important; }
     div[data-testid="stRadio"] { margin-bottom: -0.15rem; }
     div[data-testid="stSelectbox"], div[data-testid="stTextInput"], div[data-testid="stSlider"] { margin-bottom: -0.1rem; }
     [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] { margin-bottom: 0.15rem; }
@@ -306,29 +311,31 @@ with cloud_column:
 with insights_column:
     download_column, longest_column = st.columns([1, 1], gap="small")
     with download_column:
-        st.download_button(
-            "Download PNG",
-            png,
-            file_name=f"cloud_{book_id}.png",
-            mime="image/png",
-        )
-    csv_buffer = io.StringIO(newline="")
-    csv_writer = csv.writer(csv_buffer)
-    csv_writer.writerow(["rank", "word", "occurrences"])
-    for rank, (word, count) in enumerate(stats["top_counts"], start=1):
-        csv_writer.writerow([rank, word, count])
-    st.download_button(
-        "Download CSV",
-        csv_buffer.getvalue(),
-        file_name=f"word_frequencies_{book_id}.csv",
-        mime="text/csv",
-    )
+        with st.container(key="download-stack"):
+            st.download_button(
+                "Download PNG",
+                png,
+                file_name=f"cloud_{book_id}.png",
+                mime="image/png",
+            )
+            csv_buffer = io.StringIO(newline="")
+            csv_writer = csv.writer(csv_buffer)
+            csv_writer.writerow(["rank", "word", "occurrences"])
+            for rank, (word, count) in enumerate(stats["top_counts"], start=1):
+                csv_writer.writerow([rank, word, count])
+            st.download_button(
+                "Download CSV",
+                csv_buffer.getvalue(),
+                file_name=f"word_frequencies_{book_id}.csv",
+                mime="text/csv",
+            )
     with longest_column:
-        longest_word = stats["longest_word"]
-        st.markdown(
-            f'<div class="insight-callout"><p class="insight-callout-label">Longest word</p><p class="insight-callout-value">{longest_word}</p><p class="insight-callout-meta">{len(longest_word)} letters</p></div>',
-            unsafe_allow_html=True,
-        )
+        with st.container(key="longest-word-card"):
+            longest_word = stats["longest_word"]
+            st.markdown(
+                f'<div class="insight-callout"><p class="insight-callout-label">Longest word</p><p class="insight-callout-value">{longest_word}</p><p class="insight-callout-meta">{len(longest_word)} letters</p></div>',
+                unsafe_allow_html=True,
+            )
 
     max_count = max((count for _, count in stats["top_counts"]), default=1)
     for rank, (word, count) in enumerate(stats["top_counts"][:10], start=1):
